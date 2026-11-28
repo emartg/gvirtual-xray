@@ -3,6 +3,8 @@
 Copyright (c) 2017, Dr Franck P. Vidal (franck.p.vidal@fpvidal.net),
 http://www.fpvidal.net/
 All rights reserved.
+Copyright (c) 2026-present, Eric Martínez Gamero, Universidad Rey Juan Carlos,
+All rights reserved.
 
 Redistribution and use in source and binary forms, with or without modification,
 are permitted provided that the following conditions are met:
@@ -48,6 +50,7 @@ THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 *   @date       13/01/2017
 *
 *   @author     Dr Franck P. Vidal
+*   @author     Eric Martínez Gamero
 *
 *   @todo       Create a class to draw spheres
 *               Use this class to display point sources

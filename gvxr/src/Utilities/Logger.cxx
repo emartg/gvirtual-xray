@@ -1,4 +1,6 @@
-
+// Changes to this file of gVirtualXRay 2.1.0:
+// Copyright (c) 2026-present, Eric Martínez Gamero, Universidad Rey Juan Carlos,
+// All rights reserved. BSD 3-Clause License (see LICENSE).
 
 //******************************************************************************
 //  Include
