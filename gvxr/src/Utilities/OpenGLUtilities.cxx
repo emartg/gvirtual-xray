@@ -3,6 +3,8 @@
 Copyright (c) 2014, Dr Franck P. Vidal (franck.p.vidal@fpvidal.net),
 http://www.fpvidal.net/
 All rights reserved.
+Copyright (c) 2026-present, Eric Martínez Gamero, Universidad Rey Juan Carlos,
+All rights reserved.
 
 Redistribution and use in source and binary forms, with or without modification,
 are permitted provided that the following conditions are met:
@@ -45,6 +47,7 @@ THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 *    @date        25/02/2020
 *
 *    @author        Dr Franck P. Vidal
+*    @author        Eric Martínez Gamero
 *
 *    @section    License
 *                BSD 3-Clause License.

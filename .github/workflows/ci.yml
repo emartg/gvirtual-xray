@@ -1,3 +1,7 @@
+# Copyright (c) 2026-present, Eric Martínez Gamero, Universidad Rey Juan Carlos,
+# All rights reserved. BSD 3-Clause License (see LICENSE).
+# @author     Eric Martínez Gamero
+
 # Continuous integration of the fork: builds the core library with its unit tests on Linux (GCC) and Windows
 # (MinGW's GCC), with the dependencies that the build downloads and builds itself (the superbuild), runs the
 # tests that need no OpenGL context everywhere and the ones that need it on Linux (with a virtual display and Mesa's

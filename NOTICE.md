@@ -10,10 +10,12 @@ upstream project and is not endorsed by its authors. This file states what it is
 | Project | gVirtualXRay (gVXR), [https://sourceforge.net/projects/gvirtualxray/](https://sourceforge.net/projects/gvirtualxray/) |
 | Version | 2.1.0, upstream's tag `v2.1.0` (commit `53e5d7b`, 2026-06-09) |
 | Imported as | `cee4003` (2026-09-23), the files of `v2.1.0` with Windows line endings |
-| Copyright | Copyright (c) 2019, Dr Franck P. Vidal, as stated in [LICENSE](LICENSE); the authors are listed in [CONTRIBUTORS](CONTRIBUTORS) |
+| Copyright | Copyright (c) 2019, Dr Franck P. Vidal, as stated in [LICENSE](LICENSE); the changes of this repository are Copyright (c) 2026-present, Eric Martínez Gamero, Universidad Rey Juan Carlos; the authors are listed in [CONTRIBUTORS](CONTRIBUTORS) |
 | License | BSD 3-Clause License ([LICENSE](LICENSE)), unchanged; this repository's own changes are under the same license |
 
-The copyright notices of the upstream authors in the source files are kept as they are. Upstream gVirtualXRay has moved on
+The copyright notices of the upstream authors in the source files are kept as they are. The files that this repository
+changed add the maintainer's copyright line after them, the files that it created carry the maintainer's own header, and a
+file with lines of another contributor of gVirtualXRay 2.1.0 names that contributor. Upstream gVirtualXRay has moved on
 since 2.1.0; this repository does not follow it, and none of its later changes are included.
 
 ## The Differences

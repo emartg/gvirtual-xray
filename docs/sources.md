@@ -20,10 +20,11 @@ made each one, where it comes from, and under which license.
 | What | Credit and license | Status |
 |---|---|---|
 | gVirtualXRay (all code and documentation not credited below) | Copyright (c) 2019, Dr Franck P. Vidal. BSD 3-Clause License (see `LICENSE`) | Verified |
-| Developers | Prof Franck P. Vidal, Dr Andréas Meuleman, Dr Aaron Sújar, Mr Iwan T. Mitchell, Mr Nalin Gupta (see `CONTRIBUTORS`) | Verified |
+| Developers | Prof Franck P. Vidal, Dr Andréas Meuleman, Dr Aaron Sújar, Mr Iwan T. Mitchell, Mr Nalin Gupta, and, for this repository, Eric Martínez Gamero (see `CONTRIBUTORS`) | Verified |
+| Contributor of gVirtualXRay 2.1.0 not listed in `CONTRIBUTORS` | Gemma Fardell (lines of `SimpleGVXR/demos/DemoDragon.cxx` and `gvxr/cmake/dependencies.cmake`, from upstream's Git history) | Verified |
 | Institutions | United Kingdom Research and Innovation, Science & Technology Facilities Council (UKRI-STFC); Bangor University; Universidad Rey Juan Carlos (see `CONTRIBUTORS`) | Verified |
 
-The changes of this repository (listed in [NOTICE.md](../NOTICE.md)) are by its maintainer, under the same license.
+The changes of this repository (listed in [NOTICE.md](../NOTICE.md)) are by its maintainer, Eric Martínez Gamero (Universidad Rey Juan Carlos), under the same license.
 
 ## Third-Party Code Bundled in the Repository (`gvxr/dependencies/`)
 

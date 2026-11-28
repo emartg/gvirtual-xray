@@ -3,6 +3,8 @@
 Copyright (c) 2019-2023, Dr Franck P. Vidal, Bangor University, All rights reserved.
 Copyright (c) 2023-present, Prof Franck P. Vidal (franck.vidal@stfc.ac.uk), 
 UK Research and Innovation, All rights reserved.
+Copyright (c) 2026-present, Eric Martínez Gamero, Universidad Rey Juan Carlos,
+All rights reserved.
 
 
 Redistribution and use in source and binary forms, with or without modification,
@@ -45,6 +47,7 @@ THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 *   @date       18/04/2024
 *
 *   @author     Prof Franck P. Vidal
+*   @author     Eric Martínez Gamero
 *
 *   License
 *   BSD 3-Clause License.

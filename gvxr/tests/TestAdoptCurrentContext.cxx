@@ -3,6 +3,8 @@
 Copyright (c) 2019-2023, Dr Franck P. Vidal, Bangor University, All rights reserved.
 Copyright (c) 2023-present, Prof Franck P. Vidal (franck.vidal@stfc.ac.uk),
 UK Research and Innovation, All rights reserved.
+Copyright (c) 2026-present, Eric Martínez Gamero, Universidad Rey Juan Carlos,
+All rights reserved.
 
 Redistribution and use in source and binary forms, with or without modification,
 are permitted provided that the following conditions are met:
@@ -43,7 +45,7 @@ THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 *               compared with the Beer-Lambert law (same set-up as
 *               TestBeerLambertLawMonoChromatic).
 *
-*   @author     emartg
+*   @author     Eric Martínez Gamero
 *
 *   @section    License
 *               BSD 3-Clause License.

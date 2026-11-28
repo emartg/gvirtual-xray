@@ -2,6 +2,8 @@
 
 Copyright (c) 2026-present, Prof Franck P. Vidal (franck.vidal@stfc.ac.uk),
 UK Research and Innovation, All rights reserved.
+Copyright (c) 2026-present, Eric Martínez Gamero, Universidad Rey Juan Carlos,
+All rights reserved.
 
 Redistribution and use in source and binary forms, with or without modification,
 are permitted provided that the following conditions are met:
@@ -43,6 +45,9 @@ THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 *   @date       10/03/2026
 *
 *   @author     Prof Franck P. Vidal
+*   @author     Nalin Gupta
+*   @author     Gemma Fardell
+*   @author     Eric Martínez Gamero
 *
 *   License
 *   BSD 3-Clause License.

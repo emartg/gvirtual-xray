@@ -1,3 +1,9 @@
+# Changes to this file of gVirtualXRay 2.1.0:
+# Copyright (c) 2026-present, Eric Martínez Gamero, Universidad Rey Juan Carlos,
+# All rights reserved. BSD 3-Clause License (see LICENSE).
+# @author     Gemma Fardell
+# @author     Eric Martínez Gamero
+
 INCLUDE(CheckIncludeFileCXX)
 check_include_file_cxx(filesystem HAVE_FILESYSTEM_HEADER)
 IF (NOT HAVE_FILESYSTEM_HEADER)

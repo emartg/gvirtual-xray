@@ -1,4 +1,8 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026-present, Eric Martínez Gamero, Universidad Rey Juan Carlos,
+# All rights reserved. BSD 3-Clause License (see LICENSE).
+# @author     Eric Martínez Gamero
+
 """Check and render the diagrams of docs/diagrams/.
 
 Every diagram is a pair in a subfolder: <name>.mmd (the Mermaid source, the file to edit) and <name>.png (the rendered image).

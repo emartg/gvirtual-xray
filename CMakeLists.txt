@@ -6,6 +6,8 @@
 # Copyright 2024-, Prof Franck P. Vidal, Computed Tomography, 
 # Scientific Computing, Science and Technology Facilities Council (STFC). 
 # All rights reserved
+# Copyright (c) 2026-present, Eric Martínez Gamero, Universidad Rey Juan Carlos,
+# All rights reserved.
 #
 # Redistribution and use in source and binary forms, with or without modification,
 # are permitted provided that the following conditions are met:

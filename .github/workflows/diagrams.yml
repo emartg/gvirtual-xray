@@ -1,3 +1,7 @@
+# Copyright (c) 2026-present, Eric Martínez Gamero, Universidad Rey Juan Carlos,
+# All rights reserved. BSD 3-Clause License (see LICENSE).
+# @author     Eric Martínez Gamero
+
 # Light check of the diagrams: every rendered image in docs/diagrams/ has its Mermaid source and the reverse. It renders
 # nothing and takes a few seconds. It is a workflow of its own, and not a step of ci.yml, because the key of the cache of the
 # dependencies includes ci.yml: editing it would make the next runs of the build jobs cold.
