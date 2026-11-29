@@ -2,7 +2,10 @@ macro(build_libtiff install_prefix staging_prefix temp_path)
 
 
 # make a custom LibTIFF configuration file
-SET (URL "http://download.osgeo.org/libtiff/tiff-4.4.0.zip")
+# download.osgeo.org can answer with an error; the release third-party-1 of this repository keeps an unchanged copy of
+# the same archive (same checksum), and ExternalProject tries the addresses in order
+SET (URL "https://github.com/emartg/gvirtual-xray/releases/download/third-party-1/tiff-4.4.0.zip"
+         "http://download.osgeo.org/libtiff/tiff-4.4.0.zip")
 SET (MD5 "81b88f590c77dbfb9eb8e3b2c1843e77")
 
 SET (LIBTIFF_VERSION_STRING 4.4)
