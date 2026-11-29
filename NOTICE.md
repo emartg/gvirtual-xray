@@ -33,6 +33,8 @@ gives the details of each change.
 - The minimum version of CMake is 3.26; the library is compiled as C++23.
 - The coverage flags of the Debug configuration are an option, `gVXR_COVERAGE`, off by default.
 - Boost is found without its header-only component; zlib is downloaded from addresses that keep its version.
+- LibTIFF is downloaded from a copy of its source archive in the release `third-party-1` of this repository, then from its
+  own server, with upstream's checksum.
 - A project can choose a shared GLEW (`GLEW_USE_STATIC_LIBS` off); the static GLEW stays the default.
 - Vulkan is looked for only when GLFW is used, because its types come from the GLFW header.
 - Git LFS is not needed: the two large reference files of `TestSinogramFromMesh` are downloaded from the release

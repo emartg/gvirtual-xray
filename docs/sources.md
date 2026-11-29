@@ -45,7 +45,7 @@ application that builds only the core library needs a subset of them (no GLFW, n
 | [zlib](https://github.com/madler/zlib) | 1.3.2 | Jean-loup Gailly and Mark Adler | The zlib license | Verified |
 | [GLFW](https://www.glfw.org) | 3.4 (SimpleGVXR windowing) | Marcus Geelnard and the GLFW contributors | zlib License | Verified |
 | [GoogleTest](https://github.com/google/googletest) | 1.17.0 (tests) | Google | BSD 3-Clause | Verified |
-| [LibTIFF](https://libtiff.gitlab.io/libtiff/) | 4.4.0 | Sam Leffler, Silicon Graphics, and contributors | The LibTIFF license (permissive) | Verified |
+| [LibTIFF](https://libtiff.gitlab.io/libtiff/) | 4.4.0 (its source archive is also kept, unchanged, in the release `third-party-1` of this repository) | Sam Leffler, Silicon Graphics, and contributors | The LibTIFF license (permissive) | Verified |
 | [FreeType](https://freetype.org) | 2.6 | The FreeType Project | The FreeType License (BSD-style, with a credit clause) or the GNU GPL version 2, at the user's choice | Verified |
 | [Boost](https://www.boost.org) (`interprocess`) | 1.87.0 (downloaded when `USE_SYSTEM_BOOST` is off) | The Boost community | Boost Software License 1.0 | Verified |
 
