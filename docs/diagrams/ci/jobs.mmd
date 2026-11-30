@@ -2,33 +2,28 @@
 %% All rights reserved. BSD 3-Clause License (see LICENSE).
 %% @author     Eric Martínez Gamero
 
-%%{init: {"flowchart": {"wrappingWidth": 460}}}%%
-flowchart TD
-    trigger["Triggers of both workflows: push to main, pull request, manual run<br/>A new run cancels the earlier run of the same workflow and branch or pull request"]
+%%{init: {"theme": "base", "fontFamily": "Segoe UI, Helvetica, Arial, sans-serif", "themeVariables": {"fontFamily": "Segoe UI, Helvetica, Arial, sans-serif", "fontSize": "16px", "lineColor": "#475569", "clusterBkg": "#f8fafc", "clusterBorder": "#cbd5e1"}, "flowchart": {"curve": "linear", "nodeSpacing": 22, "rankSpacing": 40, "padding": 14, "wrappingWidth": 300}}}%%
+flowchart LR
+    start(["<b>Push or<br/>pull request</b>"]):::event
 
-    subgraph ci["Workflow CI (.github/workflows/ci.yml), 6 jobs"]
-        cache[("Cache of the superbuild:<br/>build/ (with the test data archive) and install/<br/>Key: system, compiler version, and a hash of<br/>ci.yml, cmake/Build*.cmake,<br/>gvxr/cmake/Build*.cmake,<br/>and gvxr/cmake/dependencies.cmake<br/><br/>Restored by every run, saved after<br/>a miss only by the runs on main")]
+    lb["<b>Linux</b> · GCC<br/>build the library"]:::build
+    wb["<b>Windows</b> · MinGW<br/>build the library"]:::build
+    cl["<b>Linux</b> · 3 setups<br/>use as a dependency"]:::use
+    cw["<b>Windows</b> · MSYS2<br/>use as a dependency"]:::use
+    dg["<b>Diagrams</b><br/>pairs check"]:::docs
 
-        linux["<b>Linux (GCC, bundled dependencies)</b><br/>ubuntu-24.04<br/><br/>1. Check out the repository<br/>2. apt: Ninja, OpenGL, EGL, X11, Xvfb, Mesa<br/>3. Identify the compiler, restore the cache<br/>4. Configure (Ninja, tests on, SimpleGVXR off)<br/>5. Build<br/>6. Save the cache<br/>7. ctest -L cpu: 8 tests<br/>8. Under xvfb-run, with Mesa's software renderer,<br/>ctest -L opengl: 14 tests (without<br/>TestOpenGLContext and TestCubeSource)"]
+    lc["8 CPU tests"]:::test
+    wc["8 CPU tests"]:::test
+    lg["14 OpenGL tests"]:::test
 
-        win["<b>Windows (MinGW GCC, bundled dependencies)</b><br/>windows-latest<br/><br/>1. Check out the repository<br/>2. Set up MinGW<br/>3. Identify the compiler, restore the cache<br/>4. Configure (MinGW Makefiles, tests on,<br/>SimpleGVXR off)<br/>5. Build with --parallel 4<br/>6. Save the cache<br/>7. ctest -L cpu: 8 tests"]
+    start --> lb --> lc --> lg
+    start --> wb --> wc
+    start --> cl --> ct["1 consumer test"]:::test
+    start --> cw --> cu["1 consumer test"]:::test
+    start --> dg
 
-        cl["<b>Consumer test, Linux (3 jobs)</b><br/>ubuntu-24.04; runner's CMake with static GLEW,<br/>CMake 3.26.4 with static GLEW,<br/>and runner's CMake with shared GLEW<br/><br/>1. Check out the repository<br/>2. apt: the dependencies as system packages<br/>3. Install CMake 3.26.4 (that job only)<br/>4. Configure gvxr/tests/consumer with the<br/>USE_SYSTEM_* options; fail if a dependency<br/>would be built from source<br/>5. Build<br/>6. Check the link to the shared GLEW (that job only)<br/>7. ctest: 1 test"]
-
-        cw["<b>Consumer test, Windows (1 job)</b><br/>windows-latest, shared GLEW<br/><br/>1. Check out the repository<br/>2. MSYS2 (UCRT64): GCC, CMake, Ninja,<br/>and the dependencies as packages<br/>3. Configure gvxr/tests/consumer with the<br/>USE_SYSTEM_* options; fail if a dependency<br/>would be built from source<br/>4. Build<br/>5. Check the link to glew32.dll<br/>6. ctest: 1 test"]
-
-        cache <-. "restore, save" .-> linux
-        cache <-. "restore, save" .-> win
-        linux ~~~ cl
-        win ~~~ cw
-    end
-
-    subgraph dg["Workflow Diagrams (.github/workflows/diagrams.yml)"]
-        d1["ubuntu-24.04: python3 docs/diagrams/diagrams.py check<br/>Every .png has its .mmd and the reverse, each image is a PNG,<br/>no source is empty, and git ignores none of the files"]
-    end
-
-    times["Job times on GitHub, 10 successful runs of CI, 2026-11-25 to 2026-11-29<br/><br/>Linux: 168 and 197 s with a restored cache (2 runs)<br/>and 234 to 441 s without one (8 runs)<br/>Windows: 234 and 311 s with a restored cache (2 runs)<br/>and 398 to 764 s without one (8 runs)<br/>Consumer jobs: Linux 49 to 295 s, Windows 167 to 244 s"]
-
-    trigger --> ci
-    ci ~~~ dg
-    dg ~~~ times
+    classDef event fill:#f1f5f9,stroke:#475569,stroke-width:2px,color:#0f172a
+    classDef build fill:#d9eaf6,stroke:#1f4e79,stroke-width:2px,color:#0f172a
+    classDef test fill:#e8f4e8,stroke:#388e3c,stroke-width:2px,color:#0f172a
+    classDef use fill:#ede7f6,stroke:#5e35b1,stroke-width:2px,color:#0f172a
+    classDef docs fill:#fff1dc,stroke:#d97706,stroke-width:2px,color:#0f172a
