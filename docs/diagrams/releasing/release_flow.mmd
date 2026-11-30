@@ -2,47 +2,23 @@
 %% All rights reserved. BSD 3-Clause License (see LICENSE).
 %% @author     Eric Martínez Gamero
 
+%%{init: {"flowchart": {"wrappingWidth": 460, "rankSpacing": 24, "padding": 10}}}%%
 flowchart TD
-    start(["A release is about to come out"])
+    start(["A release vX.Y.Z is about to come out"])
 
-    subgraph prep["Prepare the release (a pull request, merged with Rebase and merge)"]
-        direction LR
-        p1["Regenerate and review the diagrams:<br/>python docs/diagrams/diagrams.py render"]
-        p2["CHANGELOG: move Unreleased to the new version,<br/>with the upstream base (gVirtualXRay 2.1.0) in the notes"]
-        p3["Pull request: CI green on Linux, Windows MinGW, consumer, diagrams"]
-        p1 --> p2 --> p3
-    end
+    docs["<b>1. Bring the documents up to date</b><br/>Pull requests of their own, before the release commit<br/><br/>Redraw the obsolete diagrams and charts:<br/>python docs/diagrams/diagrams.py render,<br/>then review the images<br/>Take again the captures whose content changed"]
 
-    subgraph pub["Publish (by the owner)"]
-        direction LR
-        t1["Tag vX.Y.Z on the merge commit on main (lightweight tag)"]
-        t2["GitHub release, by hand, marked as a pre-release,<br/>with the notes of the changelog"]
-        t1 --> t2
-    end
+    release["<b>2. The release pull request</b><br/>CHANGELOG.md: the Unreleased changes<br/>become the section of X.Y.Z<br/>README.md: check the badges<br/>Write the release notes: they open with the<br/>notice of a downstream copy and name<br/>its base, gVirtualXRay 2.1.0<br/><br/>Check: builds and tests on Windows and Linux,<br/>CI and Diagrams green on the pull request<br/>Merge with Rebase and merge"]
 
-    consumers["The simulator moves its pin to the tag<br/>(its own delivery, ordered by the owner)"]
+    publish["<b>3. Publish (the maintainer)</b><br/>CI and Diagrams green on the merged commit on main<br/>Tag that commit vX.Y.Z (a lightweight tag)<br/>Create the GitHub release by hand,<br/>with the release notes: a normal release<br/>(not a pre-release), marked as the latest"]
 
-    start --> prep --> pub --> consumers
+    use["<b>4. A project that uses the library</b><br/>moves to the tag by a change of its own"]
 
-    subgraph v1["v0.1.0 (next release): the test data still comes from Git LFS"]
-        direction LR
-        a1["Consumers need git-lfs: cmake/CheckGitLFS.cmake<br/>stops the configuration without it"]
-        a2["CI fetches the LFS files of the tests only (gvxr/tests/data)"]
-        a1 --- a2
-    end
+    start --> docs --> release --> publish --> use
 
-    subgraph v2["v0.2.0 (decided, not built yet): Git LFS removed"]
-        direction LR
-        b1["The owner uploads the data archive to a GitHub release<br/>(for example test-data-1), one asset, hash recorded"]
-        b2["CMake downloads the archive when the tests are built:<br/>checks the hash, with an option for a local folder"]
-        b3["CI caches the archive by its hash and stops using LFS"]
-        b4["Remove the pointer files, the LFS patterns of .gitattributes,<br/>CheckGitLFS.cmake, and BUILD.pdf"]
-        b5["Update the build instructions and release v0.2.0"]
-        b1 --> b2 --> b3 --> b4 --> b5
-    end
+    version["<b>Two version numbers</b><br/>The releases of this repository are numbered<br/>from 0.1.0 (the tags vX.Y.Z). The library<br/>keeps reporting 2.1.0, the version of its<br/>upstream base (gvxr/cmake/version.cmake)"]
 
-    purge["Optional, later, the owner decides:<br/>purge of the old LFS objects (392.6 MB in the history) by recreating the<br/>GitHub repository with the same history, after a mirror backup"]
+    data["<b>Releases that are not versions of the library</b><br/>They hold files that the build downloads<br/>and checks:<br/>test-data-1, the reference data of<br/>TestSinogramFromMesh (SHA-256)<br/>third-party-1, the source archive of<br/>LibTIFF 4.4.0 (MD5)<br/><br/>A published file is never replaced or deleted:<br/>new content is a new release (test-data-2,<br/>third-party-2), which the build files then name"]
 
-    consumers --> v1
-    v1 -->|"next release after the LFS work"| v2
-    v2 -.-> purge
+    start ~~~ version
+    version ~~~ data
