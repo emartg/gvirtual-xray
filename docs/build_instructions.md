@@ -183,16 +183,19 @@ superbuild also keeps the dependencies that it built with the first compiler in 
 **What to do.** Use one build folder per compiler (for example `build-gcc` and `build-mingw`), and delete the build folder, and
 the install prefix that it filled, before switching a folder to another compiler or generator.
 
-### A download fails with a certificate error (MinGW on the `PATH`)
+### The configuration fails downloading Boost with `SSL peer certificate or SSH remote key was not OK`
 
-**Symptom.** On Windows, the configuration stops while it downloads Boost or another dependency, with a message about the SSL
-certificate.
+**Symptom.** On Windows, the configuration stops with `Each download failed!` for the archive of Boost (which it downloads
+when `USE_SYSTEM_BOOST` is off), with `status_code: 60` and
+`SSL peer certificate or SSH remote key was not OK`.
 
-**Cause.** The `cmake` found first in the `PATH` is the one that is shipped with MinGW-w64, which does not find the
-certificates of the system. The one from [cmake.org](https://cmake.org/download/) does.
+**Cause.** The `cmake` found first in the `PATH` is the one that is shipped with MinGW-w64, which has no certificates to check
+the server against (its log says `no trust anchors configured`). The one from [cmake.org](https://cmake.org/download/) uses
+those of the system.
 
 **What to do.** Put the `bin` folder of that CMake before the `bin` folder of MinGW in the `PATH`, check with
-`Get-Command cmake` that it is the first one, and configure again in a new build folder.
+`Get-Command cmake` that it is the first one, and configure again in a new build folder. Do not set `CMAKE_TLS_VERIFY=0`,
+which the message suggests: it turns the check of the certificates off.
 
 ### A download of gzip leaves an empty file (Windows)
 

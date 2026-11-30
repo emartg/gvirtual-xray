@@ -2,62 +2,33 @@
 %% All rights reserved. BSD 3-Clause License (see LICENSE).
 %% @author     Eric Martínez Gamero
 
+%%{init: {"flowchart": {"wrappingWidth": 460}}}%%
 flowchart TD
-    trigger["Triggers<br/>push to main, pull request, manual run.<br/>A new commit cancels the earlier run of the same branch"]
+    trigger["Triggers of both workflows: push to main, pull request, manual run<br/>A new run cancels the earlier run of the same workflow and branch or pull request"]
 
-    subgraph ci["Workflow CI (.github/workflows/ci.yml)"]
-        direction TB
+    subgraph ci["Workflow CI (.github/workflows/ci.yml), 6 jobs"]
+        cache[("Cache of the superbuild:<br/>build/ (with the test data archive) and install/<br/>Key: system, compiler version, and a hash of<br/>ci.yml, cmake/Build*.cmake,<br/>gvxr/cmake/Build*.cmake,<br/>and gvxr/cmake/dependencies.cmake<br/><br/>Restored by every run, saved after<br/>a miss only by the runs on main")]
 
-        subgraph linux["Linux (GCC, bundled dependencies), ubuntu-24.04"]
-            direction TB
-            l1["Check out, then fetch only the Git LFS files of the tests<br/>(cache of the LFS files, phantom sinogram left out)"]
-            l2["apt: Ninja, OpenGL, X11, Xvfb, Mesa"]
-            l3["Restore the dependencies from the cache"]
-            l4["Configure and build the superbuild with Ninja<br/>(core library, 24 tests)"]
-            l5["Save the dependencies (main only, on a cache miss)"]
-            l6["ctest -L cpu"]
-            l7["xvfb-run, Mesa software renderer:<br/>ctest -L opengl, without TestOpenGLContext and TestCubeSource (13 tests)"]
-            l1 --> l2 --> l3 --> l4 --> l5 --> l6 --> l7
-        end
+        linux["<b>Linux (GCC, bundled dependencies)</b><br/>ubuntu-24.04<br/><br/>1. Check out the repository<br/>2. apt: Ninja, OpenGL, EGL, X11, Xvfb, Mesa<br/>3. Identify the compiler, restore the cache<br/>4. Configure (Ninja, tests on, SimpleGVXR off)<br/>5. Build<br/>6. Save the cache<br/>7. ctest -L cpu: 8 tests<br/>8. Under xvfb-run, with Mesa's software renderer,<br/>ctest -L opengl: 14 tests (without<br/>TestOpenGLContext and TestCubeSource)"]
 
-        subgraph win["Windows (MinGW GCC, bundled dependencies), windows-latest"]
-            direction TB
-            w1["Check out, then fetch only the Git LFS files of the tests"]
-            w2["Set up MinGW and identify the compiler"]
-            w3["Restore the dependencies from the cache"]
-            w4["Configure (MinGW Makefiles) and build with --parallel 4"]
-            w5["Save the dependencies (main only, on a cache miss)"]
-            w6["ctest -L cpu"]
-            w1 --> w2 --> w3 --> w4 --> w5 --> w6
-        end
+        win["<b>Windows (MinGW GCC, bundled dependencies)</b><br/>windows-latest<br/><br/>1. Check out the repository<br/>2. Set up MinGW<br/>3. Identify the compiler, restore the cache<br/>4. Configure (MinGW Makefiles, tests on,<br/>SimpleGVXR off)<br/>5. Build with --parallel 4<br/>6. Save the cache<br/>7. ctest -L cpu: 8 tests"]
 
-        subgraph cons["Consumer test (Linux, system packages), matrix: CMake of the runner and CMake 3.26.4"]
-            direction TB
-            c1["apt: the library dependencies as system packages"]
-            c2["Install the minimum CMake when the matrix asks for it"]
-            c3["Configure gvxr/tests/consumer with the USE_SYSTEM_* options<br/>and fail if any dependency would be built from source"]
-            c4["Build, then ctest of the consumer"]
-            c1 --> c2 --> c3 --> c4
-        end
+        cl["<b>Consumer test, Linux (3 jobs)</b><br/>ubuntu-24.04; runner's CMake with static GLEW,<br/>CMake 3.26.4 with static GLEW,<br/>and runner's CMake with shared GLEW<br/><br/>1. Check out the repository<br/>2. apt: the dependencies as system packages<br/>3. Install CMake 3.26.4 (that job only)<br/>4. Configure gvxr/tests/consumer with the<br/>USE_SYSTEM_* options; fail if a dependency<br/>would be built from source<br/>5. Build<br/>6. Check the link to the shared GLEW (that job only)<br/>7. ctest: 1 test"]
+
+        cw["<b>Consumer test, Windows (1 job)</b><br/>windows-latest, shared GLEW<br/><br/>1. Check out the repository<br/>2. MSYS2 (UCRT64): GCC, CMake, Ninja,<br/>and the dependencies as packages<br/>3. Configure gvxr/tests/consumer with the<br/>USE_SYSTEM_* options; fail if a dependency<br/>would be built from source<br/>4. Build<br/>5. Check the link to glew32.dll<br/>6. ctest: 1 test"]
+
+        cache <-. "restore, save" .-> linux
+        cache <-. "restore, save" .-> win
+        linux ~~~ cl
+        win ~~~ cw
     end
 
     subgraph dg["Workflow Diagrams (.github/workflows/diagrams.yml)"]
-        d1["python docs/diagrams/diagrams.py check:<br/>every .png has its .mmd and every .mmd has its .png"]
+        d1["ubuntu-24.04: python3 docs/diagrams/diagrams.py check<br/>Every .png has its .mmd and the reverse, each image is a PNG,<br/>no source is empty, and git ignores none of the files"]
     end
 
-    cache[("Cache of the superbuild: build/ and install/<br/>key = OS, compiler version, hash of ci.yml, cmake/Build*.cmake,<br/>gvxr/cmake/Build*.cmake, gvxr/cmake/dependencies.cmake<br/>Restored by every run, saved only by runs on main.<br/>Editing ci.yml changes the key: the next run is cold")]
+    times["Job times on GitHub, 10 successful runs of CI, 2026-11-25 to 2026-11-29<br/><br/>Linux: 168 and 197 s with a restored cache (2 runs)<br/>and 234 to 441 s without one (8 runs)<br/>Windows: 234 and 311 s with a restored cache (2 runs)<br/>and 398 to 764 s without one (8 runs)<br/>Consumer jobs: Linux 49 to 295 s, Windows 167 to 244 s"]
 
-    trigger --> linux
-    trigger --> win
-    trigger --> cons
-    trigger --> dg
-    l3 -. restore .-> cache
-    w3 -. restore .-> cache
-    l5 -. save .-> cache
-    w5 -. save .-> cache
-
-    dg ~~~ gate
-    gate["The result of each job shows on the pull request,<br/>and the owner merges it with Rebase and merge"]
-
-    times["Measured on GitHub on 2026-10-24 with restored caches:<br/>Linux 126 to 165 s, Windows 178 to 297 s, consumer 50 to 94 s.<br/>Cold runs: Linux 5 min 22 s, Windows 8 to 13 min"]
-    gate ~~~ times
+    trigger --> ci
+    ci ~~~ dg
+    dg ~~~ times

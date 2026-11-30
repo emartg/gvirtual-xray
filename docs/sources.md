@@ -13,7 +13,7 @@ made each one, where it comes from, and under which license.
     the code) or by the official page of the source.
   - **Inferred**: deduced from file names or from the source's description, not stated in the repository.
   - **Unknown**: not established yet (see "Open Items").
-- Checked on 2026-10-11.
+- Checked on 2026-10-11; the versions of the libraries that the build downloads were checked again on 2026-11-30.
 
 ## The Project
 
@@ -44,10 +44,10 @@ application that builds only the core library needs a subset of them (no GLFW, n
 | [GLEW](https://github.com/nigels-com/glew) | 2.2.0 | Milan Ikits and the GLEW contributors | The GLEW license (modified BSD), with Mesa (MIT-style) and Khronos (MIT-style) parts | Verified (the project's license file) |
 | [Assimp](https://github.com/assimp/assimp) | 5.4.0 | The assimp team | BSD 3-Clause | Verified |
 | [zlib](https://github.com/madler/zlib) | 1.3.2 | Jean-loup Gailly and Mark Adler | The zlib license | Verified |
-| [GLFW](https://www.glfw.org) | 3.4 (SimpleGVXR windowing) | Marcus Geelnard and the GLFW contributors | zlib License | Verified |
+| [GLFW](https://www.glfw.org) | 3.3.10 (windows and contexts, for SimpleGVXR and the tests) | Marcus Geelnard and the GLFW contributors | zlib License | Verified |
 | [GoogleTest](https://github.com/google/googletest) | 1.17.0 (tests) | Google | BSD 3-Clause | Verified |
 | [LibTIFF](https://libtiff.gitlab.io/libtiff/) | 4.4.0 (its source archive is also kept, unchanged, in the release `third-party-1` of this repository) | Sam Leffler, Silicon Graphics, and contributors | The LibTIFF license (permissive) | Verified |
-| [FreeType](https://freetype.org) | 2.6 | The FreeType Project | The FreeType License (BSD-style, with a credit clause) or the GNU GPL version 2, at the user's choice | Verified |
+| [FreeType](https://freetype.org) | 2.14.1 | The FreeType Project | The FreeType License (BSD-style, with a credit clause) or the GNU GPL version 2, at the user's choice | Verified |
 | [Boost](https://www.boost.org) (`interprocess`) | 1.87.0 (downloaded when `USE_SYSTEM_BOOST` is off) | The Boost community | Boost Software License 1.0 | Verified |
 
 The scripts also mention FFTW3, FLTK, GDCM, GLUT, VCG, FreeImage, and Minizip as optional dependencies;
