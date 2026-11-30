@@ -2,23 +2,23 @@
 %% All rights reserved. BSD 3-Clause License (see LICENSE).
 %% @author     Eric Martínez Gamero
 
-%%{init: {"flowchart": {"wrappingWidth": 460, "rankSpacing": 24, "padding": 10}}}%%
-flowchart TD
-    start(["A release vX.Y.Z is about to come out"])
+%%{init: {"theme": "base", "fontFamily": "Segoe UI, Helvetica, Arial, sans-serif", "themeVariables": {"fontFamily": "Segoe UI, Helvetica, Arial, sans-serif", "fontSize": "16px", "lineColor": "#475569", "clusterBkg": "#f8fafc", "clusterBorder": "#cbd5e1"}, "flowchart": {"curve": "linear", "nodeSpacing": 36, "rankSpacing": 44, "padding": 16, "wrappingWidth": 300}}}%%
+flowchart LR
+    subgraph prs["Pull requests"]
+        direction LR
+        docs["<b>1. Prepare</b><br/>diagrams, captures"]:::pr
+        release["<b>2. Release</b><br/>changelog, badges, notes"]:::pr
+    end
+    gate{"CI<br/>green?"}:::check
+    subgraph own["Maintainer"]
+        direction LR
+        tag["<b>3. Tag</b><br/>vX.Y.Z on main"]:::own
+        publish["<b>4. Publish</b><br/>GitHub release"]:::own
+    end
 
-    docs["<b>1. Bring the documents up to date</b><br/>Pull requests of their own, before the release commit<br/><br/>Redraw the obsolete diagrams and charts:<br/>python docs/diagrams/diagrams.py render,<br/>then review the images<br/>Take again the captures whose content changed"]
+    docs --> release --> gate
+    gate -- yes --> tag --> publish
 
-    release["<b>2. The release pull request</b><br/>CHANGELOG.md: the Unreleased changes<br/>become the section of X.Y.Z<br/>README.md: check the badges<br/>Write the release notes: they open with the<br/>notice of a downstream copy and name<br/>its base, gVirtualXRay 2.1.0<br/><br/>Check: builds and tests on Windows and Linux,<br/>CI and Diagrams green on the pull request<br/>Merge with Rebase and merge"]
-
-    publish["<b>3. Publish (the maintainer)</b><br/>CI and Diagrams green on the merged commit on main<br/>Tag that commit vX.Y.Z (a lightweight tag)<br/>Create the GitHub release by hand,<br/>with the release notes: a normal release<br/>(not a pre-release), marked as the latest"]
-
-    use["<b>4. A project that uses the library</b><br/>moves to the tag by a change of its own"]
-
-    start --> docs --> release --> publish --> use
-
-    version["<b>Two version numbers</b><br/>The releases of this repository are numbered<br/>from 0.1.0 (the tags vX.Y.Z). The library<br/>keeps reporting 2.1.0, the version of its<br/>upstream base (gvxr/cmake/version.cmake)"]
-
-    data["<b>Releases that are not versions of the library</b><br/>They hold files that the build downloads<br/>and checks:<br/>test-data-1, the reference data of<br/>TestSinogramFromMesh (SHA-256)<br/>third-party-1, the source archive of<br/>LibTIFF 4.4.0 (MD5)<br/><br/>A published file is never replaced or deleted:<br/>new content is a new release (test-data-2,<br/>third-party-2), which the build files then name"]
-
-    start ~~~ version
-    version ~~~ data
+    classDef pr fill:#d9eaf6,stroke:#1f4e79,stroke-width:2px,color:#0f172a
+    classDef check fill:#fff1dc,stroke:#d97706,stroke-width:2px,color:#0f172a
+    classDef own fill:#ede7f6,stroke:#5e35b1,stroke-width:2px,color:#0f172a
