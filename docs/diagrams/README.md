@@ -13,7 +13,9 @@ The images are regenerated and reviewed whenever a release is about to come out,
 
 | Diagram | Source | Image | What it shows |
 |---|---|---|---|
-| The computation of an X-ray image | [sequence/compute_image.mmd](sequence/compute_image.mmd) | [sequence/compute_image.png](sequence/compute_image.png) | The calls of `XRayRenderer::initialise()` and `computeImage()` in order: the shader programs, the five framebuffer objects, the L-buffer (path length through each group of meshes), the sum of mu x dx per energy channel, and the energy fluence. It gives the measured cost of each part (Release and Debug, GTX 1660 SUPER, 256x128 pixels, 4 meshes), what is read live at every call, and what is sized at `initialise()` |
+| The computation of an X-ray image | [sequence/compute_image.mmd](sequence/compute_image.mmd) | [sequence/compute_image.png](sequence/compute_image.png) | The calls of an application and the work of the GPU, in three steps: set up, compute, and read the result ([details](#the-computation-of-an-x-ray-image)) |
+| From the scene to the image | [data_flow/scene_to_image.mmd](data_flow/scene_to_image.mmd) | [data_flow/scene_to_image.png](data_flow/scene_to_image.png) | What an application sets, the three stages on the GPU, and the image ([details](#from-the-scene-to-the-image)) |
+| Dependencies of the core library | [dependencies/dependencies_and_packages.mmd](dependencies/dependencies_and_packages.mmd) | [dependencies/dependencies_and_packages.png](dependencies/dependencies_and_packages.png) | The libraries that the core library uses, where each one comes from, and what uses the core library ([details](#the-dependencies)) |
 | Overview of the classes (the top of the UML set) | [uml/architecture_overview.mmd](uml/architecture_overview.mmd) | [uml/architecture_overview.png](uml/architecture_overview.png) | The five parts of the core library as blocks, SimpleGVXR, and an application that uses them |
 | Simulation | [uml/simulation_module.mmd](uml/simulation_module.mmd) | [uml/simulation_module.png](uml/simulation_module.png) | `XRayRenderer` and what it reads and owns, `XRayDetector`, `XRayBeam`, and their data |
 | Scene and geometry | [uml/scene_module.mmd](uml/scene_module.mmd) | [uml/scene_module.png](uml/scene_module.png) | The scene graph, the classes that load it from files, `PolygonMesh`, and its shapes |
@@ -24,15 +26,12 @@ The images are regenerated and reviewed whenever a release is about to come out,
 | The jobs of the continuous integration | [ci/jobs.mmd](ci/jobs.mmd) | [ci/jobs.png](ci/jobs.png) | At a glance, what the workflows `ci.yml` and `diagrams.yml` run: the two builds with their tests, the consumer test on Linux and Windows, and the check of the diagrams ([details](#the-continuous-integration)) |
 | The release flow | [releasing/release_flow.mmd](releasing/release_flow.mmd) | [releasing/release_flow.png](releasing/release_flow.png) | The four steps of a release and who does them, from the documents to the GitHub release ([details](#the-release-flow)) |
 
-Not drawn yet: the flow of data from the scene to the detector and the superbuild and its dependencies.
-
 ## Style
 
-The two diagrams of a process (the continuous integration and the release flow) are read at a glance: one reading
+The diagrams of a process (the computation of an image, the data from the scene to the image, the continuous
+integration, and the release flow) are read at a glance: one reading
 direction, boxes of one or two short lines, one color for each kind of step, a group only where its title says something,
 and no boxes of notes. What a reader needs beyond that is in the text, here or in the document that the diagram belongs to.
-The sequence diagram predates this style.
-
 The class diagrams keep UML notation in one style. A block of a module is detailed in one diagram only; where another
 diagram refers to it, it appears as an empty block with the name of its module. Members are selected: each block shows
 what the relations of its diagram need, not the whole class.
@@ -49,7 +48,45 @@ Two behaviours that the class diagrams do not show: `ResourceManager::releaseRes
 objects, and vertex buffers while the context is current, and a context taken with `Context::adoptCurrentContext()` is
 external, so releasing it destroys no window, display, or context ([integration.md](../integration.md)).
 
-## Behind the Process Diagrams
+## Behind the Diagrams
+
+### The computation of an X-ray image
+
+- The costs below were measured warm, in Release (Debug in brackets), on a GeForce GTX 1660 SUPER, with 256x128 pixels, one
+  energy channel, and four meshes.
+- Creating an `XRayDetector` takes 0.04 ms (0.2 ms). It took 1.1 s (4 s) while its two widget spheres had 10 subdivisions
+  instead of 3.
+- `initialise()` takes 4.3 ms (8.3 ms): `release()` and keeping the two pointers 0.1 ms, the table of mu of water 0.5 ms, the
+  seven shader programs 1.3 ms, the five framebuffer objects and their textures 1.6 ms, and the images in main memory, the
+  quad of the detector, and the random generators 0.9 ms. The framebuffer objects (the L-buffer before and after cleaning,
+  the cumulated L-buffers, the energy fluence, and the 3D sum of mu x dx) have the size of the detector: at 512x512 pixels
+  they cost about 20 ms.
+- `computeImage()` takes 3.3 ms, and reading the image back 0.15 ms (Debug: medians of 9 ms and 0.5 ms).
+- A material of the diagram is a group of meshes that attenuate in the same way. The groups are made again only when
+  something changed. In the L-buffer, each fragment adds or subtracts its distance to the plane of the detector, in cm, so
+  that the sum is the length of the path through the group. By default, a shader then removes the artifacts of the
+  L-buffer.
+- With an outer surface, its path length is the one that is left after the inner ones, and it is added with its own
+  material. With Poisson noise turned on in the beam, noise is added to the energy fluence.
+- Read at every `computeImage()`, so that changing them needs no `initialise()` (the images are identical to those of a new
+  renderer in 14 cases): the positions of the source and of the detector, the up vector, the pixel size, a parallel or a
+  point beam, the number of samples of the source, the spectrum of the beam, the transformations of the nodes, and the
+  materials (after `needUpdateSurfacePerMaterial()`).
+- Sized by `initialise()`: the number of pixels of the detector, so changing it needs another `initialise()`. The number of
+  energy channels is handled by the renderer itself the first time that it sees a different one.
+
+### From the scene to the image
+
+For each sample of the source, the first two stages run once for each material, and the third once. The third stage also
+uses the energy response of the detector, which the diagram leaves out to keep its lines apart. The image holds the energy
+that reaches each pixel; the application reads it with `getEnergyFluence()`.
+
+### The dependencies
+
+The diagram shows the core library. "Built or system": the build downloads and builds the library, unless its option
+`USE_SYSTEM_...` takes the one of the system. FreeType is the other way round: the system's is used when it is found.
+Besides the libraries of the diagram, the build links libpng and bzip2 for FreeType, and GBM, when it finds them, and the
+window system libraries of the platform. Versions, authors, and licenses are in [sources.md](../sources.md).
 
 ### The continuous integration
 

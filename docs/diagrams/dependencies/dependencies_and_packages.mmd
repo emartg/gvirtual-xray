@@ -1,0 +1,48 @@
+%% Copyright (c) 2026-present, Eric Martínez Gamero, Universidad Rey Juan Carlos,
+%% All rights reserved. BSD 3-Clause License (see LICENSE).
+%% @author     Eric Martínez Gamero
+
+%%{init: {"theme": "base", "fontFamily": "Segoe UI, Helvetica, Arial, sans-serif", "themeVariables": {"fontFamily": "Segoe UI, Helvetica, Arial, sans-serif", "fontSize": "16px", "lineColor": "#475569", "edgeLabelBackground": "#ffffff", "clusterBkg": "#f8fafc", "clusterBorder": "#cbd5e1"}}}%%
+block-beta
+    columns 7
+
+    Title["Dependencies of the core library"]:7
+
+    GLEW("<b>GLEW</b><br/><i>built or system</i>") space:5 Xraylib("<b>xraylib</b><br/><i>bundled, prebuilt</i>")
+    Assimp("<b>Assimp</b><br/><i>built or system</i>") space:5 XrayPhysics("<b>XrayPhysics</b><br/><i>bundled sources</i>")
+    Zlib("<b>zlib</b><br/><i>built or system</i>") space:5 OpenGL("<b>OpenGL</b><br/><i>system library</i>")
+    space:3 Core("<b>gVirtualXRay</b><br/><i>Static library</i><br/>The core library") space:3
+    LibTIFF("<b>LibTIFF</b><br/><i>built or system</i>") space:5 OpenMP("<b>OpenMP</b><br/><i>when found</i>")
+    FreeType("<b>FreeType</b><br/><i>system, else built</i>") space:5 GLFW("<b>GLFW</b><br/><i>option USE_GLFW</i>")
+    Boost("<b>Boost</b> headers<br/><i>downloaded or system</i>") space:5 Vulkan("<b>Vulkan</b><br/><i>with GLFW, when found</i>")
+    space:7
+    space:2 SimpleGVXR("<b>SimpleGVXR</b><br/><i>optional interface</i>") Application("<b>Your application</b><br/><i>add_subdirectory</i>") Tests("<b>Tests</b><br/><i>with GoogleTest</i>") space:2
+    space:7
+    LegendCore("This repository") space:2 LegendNeeded("Used by the default build") space:2 LegendOptional("Depends on options<br/>or on the system")
+
+    Core --> GLEW
+    Core --> Assimp
+    Core --> Zlib
+    Core --> LibTIFF
+    Core --> FreeType
+    Core --> Boost
+    Core --> Xraylib
+    Core --> XrayPhysics
+    Core --> OpenGL
+    Core -.-> OpenMP
+    Core -.-> GLFW
+    Core -.-> Vulkan
+    SimpleGVXR --> Core
+    Application --> Core
+    Tests --> Core
+
+    classDef own fill:#d9eaf6,stroke:#1f4e79,stroke-width:2px,color:#0f172a
+    classDef needed fill:#e8f4e8,stroke:#388e3c,stroke-width:2px,color:#0f172a
+    classDef optional fill:#fff1dc,stroke:#d97706,stroke-width:2px,color:#0f172a
+    classDef outside fill:#f1f5f9,stroke:#475569,stroke-width:2px,color:#0f172a
+    classDef heading fill:#ffffff,stroke:#ffffff,color:#0f172a,font-size:28px,font-weight:bold
+    class Core,SimpleGVXR,Tests,LegendCore own
+    class Application outside
+    class GLEW,Assimp,Zlib,LibTIFF,FreeType,Boost,Xraylib,XrayPhysics,OpenGL,LegendNeeded needed
+    class OpenMP,GLFW,Vulkan,LegendOptional optional
+    class Title heading
