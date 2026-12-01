@@ -1,0 +1,34 @@
+%% Copyright (c) 2026-present, Eric Martínez Gamero, Universidad Rey Juan Carlos,
+%% All rights reserved. BSD 3-Clause License (see LICENSE).
+%% @author     Eric Martínez Gamero
+
+%%{init: {"theme": "base", "fontFamily": "Segoe UI, Helvetica, Arial, sans-serif", "themeVariables": {"fontFamily": "Segoe UI, Helvetica, Arial, sans-serif", "fontSize": "16px", "lineColor": "#475569", "edgeLabelBackground": "#ffffff", "clusterBkg": "#f8fafc", "clusterBorder": "#cbd5e1"}, "flowchart": {"curve": "basis", "nodeSpacing": 28, "rankSpacing": 56, "padding": 14, "wrappingWidth": 300}}}%%
+flowchart LR
+    subgraph inputs["What the application sets"]
+        direction TB
+        meshes["<b>Meshes</b><br/>in a scene graph"]:::input
+        detector["<b>Detector</b><br/>and source"]:::input
+        materials["<b>Materials</b><br/>of the meshes"]:::input
+        beam["<b>Beam</b><br/>photons per energy"]:::input
+    end
+
+    subgraph gpu["On the GPU"]
+        direction LR
+        lbuffer["<b>1. L-buffer</b><br/>path length"]:::gpu
+        sum["<b>2. Sum</b><br/>of mu x path length"]:::gpu
+        fluence["<b>3. Attenuation</b><br/>energy fluence"]:::gpu
+        lbuffer --> sum --> fluence
+    end
+
+    image["<b>Image</b><br/>energy per pixel"]:::output
+
+    meshes --> lbuffer
+    detector --> lbuffer
+    materials --> sum
+    beam --> sum
+    beam --> fluence
+    fluence --> image
+
+    classDef input fill:#d9eaf6,stroke:#1f4e79,stroke-width:2px,color:#0f172a
+    classDef gpu fill:#e8f4e8,stroke:#388e3c,stroke-width:2px,color:#0f172a
+    classDef output fill:#fff1dc,stroke:#d97706,stroke-width:2px,color:#0f172a
