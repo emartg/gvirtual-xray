@@ -35,6 +35,8 @@ gives the details of each change.
 - The minimum version of CMake is 3.26; the library is compiled as C++23.
 - The coverage flags of the Debug configuration are an option, `gVXR_COVERAGE`, off by default.
 - Boost is found without its header-only component; zlib is downloaded from addresses that keep its version.
+- On Windows without a gzip, the download of one is checked: the configuration stops with a message when it fails, and
+  never records a gzip that does not exist.
 - LibTIFF is downloaded from a copy of its source archive in the release `third-party-1` of this repository, then from its
   own server, with upstream's checksum.
 - A project can choose a shared GLEW (`GLEW_USE_STATIC_LIBS` off); the static GLEW stays the default.
