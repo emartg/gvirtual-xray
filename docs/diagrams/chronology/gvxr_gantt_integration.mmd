@@ -1,0 +1,30 @@
+%% Copyright (c) 2026-present, Eric Martínez Gamero, Universidad Rey Juan Carlos,
+%% All rights reserved. BSD 3-Clause License (see LICENSE).
+%% @author     Eric Martínez Gamero
+%% Each bar is a group of related commits of the main branch (git log --first-parent), from the first to the last day of
+%% the group, by commit date. The first Windows build predates the repository: its days are an estimate (est.). One color
+%% for each topic (themeCSS), the same as in gvxr_gantt_release. Kept by hand.
+
+%%{init: {"theme": "base", "fontFamily": "Segoe UI, Helvetica, Arial, sans-serif", "themeVariables": {"fontFamily": "Segoe UI, Helvetica, Arial, sans-serif", "fontSize": "16px", "sectionBkgColor": "#f1f5f9", "altSectionBkgColor": "#ffffff", "sectionBkgColor2": "#f1f5f9", "gridColor": "#cbd5e1", "doneTaskTextColor": "#0f172a", "taskTextOutsideColor": "#0f172a", "taskTextDarkColor": "#0f172a"}, "themeCSS": "rect[id*=\"build_\"] { fill: #d9eaf6 !important; stroke: #1f4e79 !important; } rect[id*=\"app_\"] { fill: #e8f4e8 !important; stroke: #388e3c !important; } rect[id*=\"down_\"] { fill: #fff1dc !important; stroke: #d97706 !important; } rect[id*=\"slim_\"] { fill: #fde2e2 !important; stroke: #c0392b !important; } rect[id*=\"docs_\"] { fill: #ede7f6 !important; stroke: #5e35b1 !important; } .grid .tick line { stroke: #e2e8f0 !important; } ", "gantt": {"useWidth": 1200, "barHeight": 28, "barGap": 8, "fontSize": 15, "sectionFontSize": 15, "leftPadding": 250, "rightPadding": 40, "topPadding": 60}}}%%
+gantt
+    title From the import to the use from an application (14 Sep to 28 Oct 2026)
+    dateFormat YYYY-MM-DD
+    axisFormat %d %b
+    tickInterval 1week
+    todayMarker off
+
+    section Build and CI
+    First Windows build with MinGW (est.)          :done, build_1, 2026-09-14, 2026-09-20
+    Import of gVirtualXRay 2.1.0, MinGW build fixed :done, build_2, 2026-09-23, 2026-09-24
+    Continuous integration and test labels         :done, build_3, 2026-10-12, 2026-10-15
+    OpenGL tests required, caches, parallel job    :done, build_4, 2026-10-17, 2026-10-22
+
+    section Use from an application
+    A CMake target, CMake 3.26, Boost found        :done, app_5, 2026-10-12, 2026-10-13
+    Clean Debug and MSVC builds for consumers      :done, app_6, 2026-10-15, 2026-10-16
+    The application's OpenGL context adopted       :done, app_7, 2026-10-19, 2026-10-20
+    A detector that is cheap to create             :done, app_8, 2026-10-24, 2026-10-25
+
+    section Documents, diagrams, and credits
+    Credits file                                   :done, docs_9, 2026-10-11, 2026-10-12
+    Docs folder, first diagrams, build guide       :done, docs_10, 2026-10-24, 2026-10-29
