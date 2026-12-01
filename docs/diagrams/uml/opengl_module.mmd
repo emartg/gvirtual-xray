@@ -1,0 +1,60 @@
+%% Copyright (c) 2026-present, Eric Martínez Gamero, Universidad Rey Juan Carlos,
+%% All rights reserved. BSD 3-Clause License (see LICENSE).
+%% @author     Eric Martínez Gamero
+%% Module: OpenGL layer (the block "OpenGL layer" of architecture_overview).
+
+%%{init: {"layout": "elk", "theme": "base", "fontFamily": "Segoe UI, Arial, sans-serif", "themeVariables": {"fontFamily": "Segoe UI, Arial, sans-serif", "fontSize": "16px", "lineColor": "#44546a", "edgeLabelBackground": "#ffffff"}, "class": {"useMaxWidth": false}}}%%
+classDiagram
+    direction TB
+    class Context {
+        <<opengl>>
+        +adoptCurrentContext() bool
+        +isExternal() bool
+        +isReady() bool
+        +release()
+    }
+    class ResourceManager {
+        <<opengl, singleton>>
+        +getInstance()$
+        +releaseResources()
+    }
+    class Shader {
+        <<opengl>>
+        +loadSource(vertex, fragment)
+        +enable()
+        +disable()
+    }
+    class FramebufferObject {
+        <<opengl>>
+    }
+    class VBO {
+        <<opengl, abstract>>
+        +display()
+    }
+    class OpenGL2VBO {
+        <<opengl>>
+    }
+    class OpenGL3VBO {
+        <<opengl>>
+    }
+    class TextRenderer {
+        <<opengl>>
+    }
+    class Character {
+        <<opengl>>
+    }
+    class DepthMap {
+        <<opengl>>
+    }
+
+    ResourceManager --> Context : current one
+    ResourceManager o-- Shader : registers
+    ResourceManager o-- FramebufferObject : registers
+    ResourceManager o-- OpenGL2VBO : registers
+    ResourceManager o-- OpenGL3VBO : registers
+    VBO <|-- OpenGL2VBO
+    VBO <|-- OpenGL3VBO
+    TextRenderer *-- Shader : draws with
+    TextRenderer *-- VBO : quad
+    TextRenderer *-- Character : glyphs
+    DepthMap *-- Shader : draws with

@@ -1,0 +1,80 @@
+%% Copyright (c) 2026-present, Eric Martínez Gamero, Universidad Rey Juan Carlos,
+%% All rights reserved. BSD 3-Clause License (see LICENSE).
+%% @author     Eric Martínez Gamero
+%% Module: scene and geometry (the block "Scene and geometry" of architecture_overview).
+%% The anatomical meshes are in anatomical_meshes.
+
+%%{init: {"layout": "elk", "theme": "base", "fontFamily": "Segoe UI, Arial, sans-serif", "themeVariables": {"fontFamily": "Segoe UI, Arial, sans-serif", "fontSize": "16px", "lineColor": "#44546a", "edgeLabelBackground": "#ffffff"}, "class": {"useMaxWidth": false}}}%%
+classDiagram
+    direction TB
+    class SceneGraphBinder {
+        <<scene>>
+        +loadSceneGraph(file, unit)
+    }
+    class AssimpSceneGraphBinder {
+        <<scene>>
+    }
+    class OpenSceneGraphBinder {
+        <<scene, optional>>
+    }
+    class GeodeFinder {
+        <<scene, optional>>
+    }
+    class SceneGraphNode {
+        <<scene>>
+        +addChild(...)
+        +setLocalTransformation(matrix)
+        +setGeometry(mesh)
+    }
+    class PolygonMesh {
+        <<scene>>
+        +loadSTLFile(...)
+        +setExternalData(...)
+        +setMixture(mixture)
+        +display()
+    }
+    class Material {
+        <<scene>>
+        display colours
+    }
+    class SphereMesh {
+        <<scene>>
+    }
+    class CubeMesh~T~ {
+        <<scene>>
+    }
+    class CuboidMesh~T~ {
+        <<scene>>
+    }
+    class CylinderMesh~T~ {
+        <<scene>>
+    }
+    class LineMesh~T~ {
+        <<scene>>
+    }
+    class StepWedgeMesh~T~ {
+        <<scene>>
+    }
+    class PhotonCrossSection {
+        <<materials>>
+    }
+    class VBO {
+        <<opengl>>
+    }
+
+    SceneGraphBinder <|-- AssimpSceneGraphBinder
+    SceneGraphBinder <|-- OpenSceneGraphBinder
+    OpenSceneGraphBinder *-- GeodeFinder : searches with
+    SceneGraphBinder *-- SceneGraphNode : root
+    SceneGraphNode *-- SceneGraphNode : children
+    SceneGraphNode *-- PolygonMesh : own geometry
+    SceneGraphNode --> PolygonMesh : geometry in use
+    PolygonMesh *-- Material : looks
+    PolygonMesh *-- PhotonCrossSection : attenuates as
+    PolygonMesh *-- VBO : vertex data
+    PolygonMesh <|-- SphereMesh
+    PolygonMesh <|-- CubeMesh
+    PolygonMesh <|-- CuboidMesh
+    PolygonMesh <|-- CylinderMesh
+    PolygonMesh <|-- LineMesh
+    PolygonMesh <|-- StepWedgeMesh

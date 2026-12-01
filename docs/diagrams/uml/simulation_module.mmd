@@ -1,0 +1,71 @@
+%% Copyright (c) 2026-present, Eric Martínez Gamero, Universidad Rey Juan Carlos,
+%% All rights reserved. BSD 3-Clause License (see LICENSE).
+%% @author     Eric Martínez Gamero
+%% Module: simulation (the block "Simulation" of architecture_overview).
+%% The other modules show only the classes that this one uses.
+
+%%{init: {"layout": "elk", "theme": "base", "fontFamily": "Segoe UI, Arial, sans-serif", "themeVariables": {"fontFamily": "Segoe UI, Arial, sans-serif", "fontSize": "16px", "lineColor": "#44546a", "edgeLabelBackground": "#ffffff"}, "class": {"useMaxWidth": false}}}%%
+classDiagram
+    direction TB
+    class XRayRenderer {
+        <<simulation>>
+        +initialise(mode, precision, detector, beam)
+        +addInnerSurface(node)
+        +computeImage(matrix)
+        +getEnergyFluence()
+        +release()
+    }
+    class XRayDetector {
+        <<simulation>>
+        +setDetectorPosition(position)
+        +setXrayPointSource(position)
+        +setUpVector(vector)
+        +setNumberOfPixels(size)
+    }
+    class XRayBeam {
+        <<simulation>>
+        +addChannel(photons, energy)
+        +initialise(energy)
+        +initialise(file, unit)
+        +clear()
+    }
+    class SpectrumRecord {
+        <<simulation>>
+        photons
+        energy
+    }
+    class Scintillator {
+        <<simulation>>
+        energy response
+    }
+    class AttenuationCoefficient {
+        <<simulation>>
+        energy
+        mu
+    }
+    class Sinogram~T~ {
+        <<simulation>>
+    }
+    class Image~T~ {
+        <<utilities>>
+    }
+    class SceneGraphNode {
+        <<scene>>
+    }
+    class Shader {
+        <<opengl>>
+    }
+    class FramebufferObject {
+        <<opengl>>
+    }
+
+    XRayRenderer --> XRayDetector : reads
+    XRayRenderer --> XRayBeam : reads
+    XRayRenderer --> SceneGraphNode : surfaces, not owned
+    XRayRenderer *-- Shader : programs
+    XRayRenderer *-- FramebufferObject : owns
+    XRayRenderer *-- Sinogram : sinogram
+    XRayRenderer ..> AttenuationCoefficient : mu of water
+    XRayBeam *-- SpectrumRecord : spectrum
+    XRayDetector *-- Scintillator : has
+    Image <|-- Sinogram
