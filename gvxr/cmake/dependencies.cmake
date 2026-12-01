@@ -357,14 +357,43 @@ ENDIF (Vulkan_FOUND)
 
 
 # GZIP ########################################################################
+# find_program() does not check a path that is already cached: a path to a file that does not exist (for example, left
+# by a download that failed) is forgotten, so that gzip is looked for again
+IF (GZIP_TOOL AND NOT EXISTS "${GZIP_TOOL}")
+    MESSAGE (STATUS "The recorded gzip does not exist (${GZIP_TOOL}): look for gzip again")
+    UNSET (GZIP_TOOL CACHE)
+ENDIF ()
+
 FIND_PACKAGE(GZIP)
 
 IF (NOT GZIP_FOUND)
     IF (WIN32)
 
-        file(DOWNLOAD http://gnuwin32.sourceforge.net/downlinks/gzip-bin-zip.php ${PROJECT_BINARY_DIR}/gzip/gzip-bin.zip)
-		execute_process(COMMAND ${CMAKE_COMMAND} -E tar xzf ${PROJECT_BINARY_DIR}/gzip/gzip-bin.zip WORKING_DIRECTORY ${PROJECT_BINARY_DIR}/gzip)
-        SET (GZIP ${PROJECT_BINARY_DIR}/gzip/bin/gzip.exe)
+        SET (GZIP_DOWNLOAD_URL "http://gnuwin32.sourceforge.net/downlinks/gzip-bin-zip.php")
+        SET (GZIP_DOWNLOAD_DIR "${PROJECT_BINARY_DIR}/gzip")
+        SET (GZIP_DOWNLOAD_HELP "No gzip was found, and the one that the configuration downloads cannot be used. Install a gzip that is in the PATH (Git for Windows has one in its usr/bin folder), or give the path of a gzip.exe with -DGZIP_TOOL=<path>, and configure again.")
+
+        MESSAGE (STATUS "Download gzip from ${GZIP_DOWNLOAD_URL}")
+        FILE (DOWNLOAD "${GZIP_DOWNLOAD_URL}" "${GZIP_DOWNLOAD_DIR}/gzip-bin.zip" INACTIVITY_TIMEOUT 60 STATUS GZIP_DOWNLOAD_STATUS)
+        LIST (GET GZIP_DOWNLOAD_STATUS 0 GZIP_DOWNLOAD_CODE)
+
+        IF (NOT GZIP_DOWNLOAD_CODE EQUAL 0)
+            LIST (GET GZIP_DOWNLOAD_STATUS 1 GZIP_DOWNLOAD_ERROR)
+            FILE (REMOVE "${GZIP_DOWNLOAD_DIR}/gzip-bin.zip")
+            MESSAGE (FATAL_ERROR "gzip could not be downloaded from ${GZIP_DOWNLOAD_URL} (${GZIP_DOWNLOAD_ERROR}). ${GZIP_DOWNLOAD_HELP}")
+        ENDIF ()
+
+        # a download can end without an error and still give a file that is not the archive (empty, or an error page),
+        # and the extraction of an empty file does not fail: the program itself is checked too
+        EXECUTE_PROCESS (COMMAND ${CMAKE_COMMAND} -E tar xzf "${GZIP_DOWNLOAD_DIR}/gzip-bin.zip"
+                         WORKING_DIRECTORY "${GZIP_DOWNLOAD_DIR}" RESULT_VARIABLE GZIP_EXTRACT_RESULT)
+        SET (GZIP "${GZIP_DOWNLOAD_DIR}/bin/gzip.exe")
+
+        IF (NOT GZIP_EXTRACT_RESULT EQUAL 0 OR NOT EXISTS "${GZIP}")
+            FILE (REMOVE "${GZIP_DOWNLOAD_DIR}/gzip-bin.zip")
+            MESSAGE (FATAL_ERROR "The file downloaded from ${GZIP_DOWNLOAD_URL} is not an archive with bin/gzip.exe. ${GZIP_DOWNLOAD_HELP}")
+        ENDIF ()
+
         SET (GZIP_TOOL ${GZIP} CACHE FILEPATH "Where gzip.exe is." FORCE)
 
         FIND_PACKAGE(GZIP REQUIRED)

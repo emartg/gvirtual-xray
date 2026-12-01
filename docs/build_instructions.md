@@ -197,18 +197,18 @@ those of the system.
 `Get-Command cmake` that it is the first one, and configure again in a new build folder. Do not set `CMAKE_TLS_VERIFY=0`,
 which the message suggests: it turns the check of the certificates off.
 
-### A download of gzip leaves an empty file (Windows)
+### The configuration stops at the download of gzip (Windows)
 
-**Symptom.** On Windows, when no `gzip` is installed, the build stops at the target `BinaryLibFiles` with
-`The system cannot find the path specified.`, and nothing in the message names gzip.
+**Symptom.** On Windows, the configuration stops with `gzip could not be downloaded from ...`, or with
+`The file downloaded from ... is not an archive with bin/gzip.exe.`, followed by `No gzip was found`.
 
-**Cause.** The configuration downloads a gzip program when it finds none, extracts it, and records its path in
-`CMakeCache.txt` without checking that the download worked. The download can leave an empty file, and the recorded path then
-points to a file that does not exist.
+**Cause.** The build compresses its shader files with gzip. When no `gzip` is in the `PATH`, the configuration downloads one
+from the GnuWin32 project, and stops when that download fails or gives another file (an empty one, or an error page).
 
 **What to do.** Install a gzip that is in the `PATH` (the one of Git for Windows is in the `usr\bin` folder of its
-installation), delete `CMakeCache.txt` (or the whole build folder), and configure again. A gzip in the `PATH` is found first and
-nothing is downloaded. Deleting the folder `build\gvxr\gzip` and configuring again also downloads it again.
+installation), or give the path of a `gzip.exe` with `-DGZIP_TOOL=<path>`, and configure again; nothing is downloaded then.
+Configuring again also tries the download again. A build folder that recorded the path of a gzip that does not exist looks
+for gzip again at its next configuration.
 
 ### The configuration stops at the test data
 
