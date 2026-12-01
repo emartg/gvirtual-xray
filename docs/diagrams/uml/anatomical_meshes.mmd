@@ -1,0 +1,44 @@
+%% Copyright (c) 2026-present, Eric Martínez Gamero, Universidad Rey Juan Carlos,
+%% All rights reserved. BSD 3-Clause License (see LICENSE).
+%% @author     Eric Martínez Gamero
+%% Part of the scene and geometry module: the anatomical meshes. PolygonMesh is detailed in scene_module.
+
+%%{init: {"layout": "elk", "theme": "base", "fontFamily": "Segoe UI, Arial, sans-serif", "themeVariables": {"fontFamily": "Segoe UI, Arial, sans-serif", "fontSize": "16px", "lineColor": "#44546a", "edgeLabelBackground": "#ffffff"}, "class": {"useMaxWidth": false}}}%%
+classDiagram
+    direction LR
+    class PolygonMesh {
+        <<scene>>
+    }
+    class AnatomicalMesh {
+        <<scene>>
+    }
+    class SkinMesh {
+        <<scene>>
+    }
+    class InternalOrganMesh {
+        <<scene>>
+    }
+    class BoneMesh {
+        <<scene>>
+    }
+    class SoftTissueMesh {
+        <<scene>>
+    }
+    class DiaphragmMesh {
+        <<scene>>
+    }
+    class LiverMesh {
+        <<scene>>
+    }
+    class LungsMesh {
+        <<scene>>
+    }
+
+    PolygonMesh <|-- AnatomicalMesh
+    AnatomicalMesh <|-- SkinMesh
+    AnatomicalMesh <|-- InternalOrganMesh
+    InternalOrganMesh <|-- BoneMesh
+    InternalOrganMesh <|-- SoftTissueMesh
+    SoftTissueMesh <|-- DiaphragmMesh
+    SoftTissueMesh <|-- LiverMesh
+    SoftTissueMesh <|-- LungsMesh

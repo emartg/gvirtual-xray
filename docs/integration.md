@@ -3,8 +3,9 @@
 How an application builds the core library of this repository with its own CMake project, lets it compute X-ray images on
 the application's own OpenGL context, and what each step costs. The model is the consumer project,
 [`gvxr/tests/consumer`](../gvxr/tests/consumer/CMakeLists.txt), which the continuous integration builds on Linux and
-Windows. The diagrams of the [computation of an image](diagrams/sequence/compute_image.png) and of the
-[core classes](diagrams/uml/core_classes.png) show the same in more detail.
+Windows. The diagrams of the [computation of an image](diagrams/sequence/compute_image.png) and of the classes, from the
+[overview](diagrams/uml/architecture_overview.png) to the [simulation classes](diagrams/uml/simulation_module.png), show
+the same in more detail.
 
 ## The CMake Project
 

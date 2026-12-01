@@ -14,7 +14,13 @@ The images are regenerated and reviewed whenever a release is about to come out,
 | Diagram | Source | Image | What it shows |
 |---|---|---|---|
 | The computation of an X-ray image | [sequence/compute_image.mmd](sequence/compute_image.mmd) | [sequence/compute_image.png](sequence/compute_image.png) | The calls of `XRayRenderer::initialise()` and `computeImage()` in order: the shader programs, the five framebuffer objects, the L-buffer (path length through each group of meshes), the sum of mu x dx per energy channel, and the energy fluence. It gives the measured cost of each part (Release and Debug, GTX 1660 SUPER, 256x128 pixels, 4 meshes), what is read live at every call, and what is sized at `initialise()` |
-| The classes of the core library | [uml/core_classes.mmd](uml/core_classes.mmd) | [uml/core_classes.png](uml/core_classes.png) | `XRayRenderer`, `XRayDetector`, `XRayBeam`, `SceneGraphNode`, `PolygonMesh` (and its subclasses), `VBO`, `Shader`, `FramebufferObject`, `Context`, and `ResourceManager`, with who owns whom and who only points to whom |
+| Overview of the classes (the top of the UML set) | [uml/architecture_overview.mmd](uml/architecture_overview.mmd) | [uml/architecture_overview.png](uml/architecture_overview.png) | The five parts of the core library as blocks, SimpleGVXR, and an application that uses them |
+| Simulation | [uml/simulation_module.mmd](uml/simulation_module.mmd) | [uml/simulation_module.png](uml/simulation_module.png) | `XRayRenderer` and what it reads and owns, `XRayDetector`, `XRayBeam`, and their data |
+| Scene and geometry | [uml/scene_module.mmd](uml/scene_module.mmd) | [uml/scene_module.png](uml/scene_module.png) | The scene graph, the classes that load it from files, `PolygonMesh`, and its shapes |
+| Anatomical meshes | [uml/anatomical_meshes.mmd](uml/anatomical_meshes.mmd) | [uml/anatomical_meshes.png](uml/anatomical_meshes.png) | The classes of the anatomical meshes, all derived from `PolygonMesh` |
+| Materials | [uml/materials_module.mmd](uml/materials_module.mmd) | [uml/materials_module.png](uml/materials_module.png) | How the attenuation of a mesh is described: cross sections, mixtures, elements, and tissues |
+| OpenGL layer | [uml/opengl_module.mmd](uml/opengl_module.mmd) | [uml/opengl_module.png](uml/opengl_module.png) | The context, the register of the OpenGL objects, shaders, vertex buffers, framebuffers, and the drawing helpers |
+| Utilities and exceptions | [uml/utilities_and_exceptions.mmd](uml/utilities_and_exceptions.mmd) | [uml/utilities_and_exceptions.png](uml/utilities_and_exceptions.png) | The classes without relations among them, by group, and the exceptions |
 | The jobs of the continuous integration | [ci/jobs.mmd](ci/jobs.mmd) | [ci/jobs.png](ci/jobs.png) | At a glance, what the workflows `ci.yml` and `diagrams.yml` run: the two builds with their tests, the consumer test on Linux and Windows, and the check of the diagrams ([details](#the-continuous-integration)) |
 | The release flow | [releasing/release_flow.mmd](releasing/release_flow.mmd) | [releasing/release_flow.png](releasing/release_flow.png) | The four steps of a release and who does them, from the documents to the GitHub release ([details](#the-release-flow)) |
 
@@ -25,7 +31,23 @@ Not drawn yet: the flow of data from the scene to the detector and the superbuil
 The two diagrams of a process (the continuous integration and the release flow) are read at a glance: one reading
 direction, boxes of one or two short lines, one color for each kind of step, a group only where its title says something,
 and no boxes of notes. What a reader needs beyond that is in the text, here or in the document that the diagram belongs to.
-The two other diagrams predate this style.
+The sequence diagram predates this style.
+
+The class diagrams keep UML notation in one style. A block of a module is detailed in one diagram only; where another
+diagram refers to it, it appears as an empty block with the name of its module. Members are selected: each block shows
+what the relations of its diagram need, not the whole class.
+
+## The Class Diagrams
+
+`uml/architecture_overview` is the top of the set. Each of its blocks of the core library has a diagram of its own
+(`simulation_module`, `scene_module`, `materials_module`, `opengl_module`, and `utilities_and_exceptions`);
+`anatomical_meshes` is a part of the scene module, apart to keep both readable. The internal structures of `Context` and of
+`Image`, the nested class of `ImplicitSurface`, and the free functions are not drawn. The classes of OpenSceneGraph
+(`OpenSceneGraphBinder` and `GeodeFinder`) are compiled only with it.
+
+Two behaviours that the class diagrams do not show: `ResourceManager::releaseResources()` frees the shaders, framebuffer
+objects, and vertex buffers while the context is current, and a context taken with `Context::adoptCurrentContext()` is
+external, so releasing it destroys no window, display, or context ([integration.md](../integration.md)).
 
 ## Behind the Process Diagrams
 

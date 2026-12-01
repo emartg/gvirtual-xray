@@ -1,0 +1,49 @@
+%% Copyright (c) 2026-present, Eric Martínez Gamero, Universidad Rey Juan Carlos,
+%% All rights reserved. BSD 3-Clause License (see LICENSE).
+%% @author     Eric Martínez Gamero
+%% Module: utilities and exceptions (the block "Utilities and exceptions" of architecture_overview). Its classes have no
+%% relations among them (a catalogue), so each block lists the classes of one group. The free functions of Utilities.h and
+%% OpenGLUtilities.h are not classes and are not drawn.
+
+%%{init: {"layout": "elk", "theme": "base", "fontFamily": "Segoe UI, Arial, sans-serif", "themeVariables": {"fontFamily": "Segoe UI, Arial, sans-serif", "fontSize": "16px", "lineColor": "#44546a", "edgeLabelBackground": "#ffffff"}, "class": {"useMaxWidth": false}}}%%
+classDiagram
+    direction LR
+    class Math["Images and math"] {
+        <<utilities>>
+        Image, Vec2, Vec3
+        Matrix4x4, FFT
+    }
+    class Logging {
+        <<utilities>>
+        Logger
+        LoggerStreamBuffer
+    }
+    class Helpers {
+        <<utilities>>
+        ImplicitSurface
+        CoordinateSystemMesh
+        StereoHelper
+        PythonSingleton
+    }
+    class std_exception["std::exception"] {
+        <<standard>>
+    }
+    class Exception {
+        <<exception>>
+    }
+    class Specific["Specific exceptions"] {
+        <<10 subclasses>>
+        FBOException
+        OpenGLException
+        FileDoesNotExistException
+        InvalidImageSizeException
+        InvalidInternalFormalException
+        NoBeamException
+        NoDetectorException
+        NotImplementedException
+        OutOfBoundsException
+        OutOfMemoryException
+    }
+
+    std_exception <|-- Exception
+    Exception <|-- Specific

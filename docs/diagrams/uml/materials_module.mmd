@@ -1,0 +1,55 @@
+%% Copyright (c) 2026-present, Eric Martínez Gamero, Universidad Rey Juan Carlos,
+%% All rights reserved. BSD 3-Clause License (see LICENSE).
+%% @author     Eric Martínez Gamero
+%% Module: materials (the block "Materials" of architecture_overview): how X-rays are attenuated.
+
+%%{init: {"layout": "elk", "theme": "base", "fontFamily": "Segoe UI, Arial, sans-serif", "themeVariables": {"fontFamily": "Segoe UI, Arial, sans-serif", "fontSize": "16px", "lineColor": "#44546a", "edgeLabelBackground": "#ffffff"}, "class": {"useMaxWidth": false}}}%%
+classDiagram
+    direction LR
+    class PolygonMesh {
+        <<scene>>
+    }
+    class PhotonCrossSection {
+        <<materials>>
+        element, mixture, HU, or mu
+        density
+        +getLinearAttenuationCoefficient(energy)
+        +getMassAttenuationCoefficient(energy)
+    }
+    class Mixture {
+        <<materials>>
+        weight of each element
+        density
+        +setMixture(weights)
+        +setDensity(density)
+    }
+    class ElementSet {
+        <<materials, singleton>>
+        +getInstance()
+        +getElement(element)
+        +getDensity(element)
+    }
+    class AtomicElement {
+        <<materials>>
+        symbol, Z, molar mass
+        attenuation table
+    }
+    class MaterialSet {
+        <<materials, singleton>>
+        +getInstance()
+        +getMaterial(hounsfieldValue)
+    }
+    class TissueMaterial {
+        <<materials>>
+        range of HU
+        +getMinHUValue()
+        +getMaxHUValue()
+    }
+
+    PolygonMesh *-- PhotonCrossSection : attenuates as
+    PhotonCrossSection *-- Mixture : may be
+    PhotonCrossSection ..> ElementSet : looks up
+    Mixture ..> ElementSet : looks up
+    ElementSet *-- AtomicElement : elements
+    MaterialSet *-- TissueMaterial : by range
+    TissueMaterial *-- Mixture : made of

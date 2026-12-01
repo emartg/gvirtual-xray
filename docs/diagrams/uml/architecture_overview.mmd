@@ -1,0 +1,58 @@
+%% Copyright (c) 2026-present, Eric Martínez Gamero, Universidad Rey Juan Carlos,
+%% All rights reserved. BSD 3-Clause License (see LICENSE).
+%% @author     Eric Martínez Gamero
+%% The top of the UML set: the parts of the core library, and who uses them.
+%% Detailed by simulation_module, scene_module, anatomical_meshes, materials_module, opengl_module, and
+%% utilities_and_exceptions.
+
+%%{init: {"layout": "elk", "theme": "base", "fontFamily": "Segoe UI, Arial, sans-serif", "themeVariables": {"fontFamily": "Segoe UI, Arial, sans-serif", "fontSize": "16px", "lineColor": "#44546a", "edgeLabelBackground": "#ffffff"}, "class": {"useMaxWidth": false}}}%%
+classDiagram
+    direction TB
+    class Application {
+        <<user of the library>>
+    }
+    class SimpleGVXR {
+        <<optional interface>>
+        free functions
+        windows
+    }
+    class Simulation {
+        <<simulation module>>
+        XRayRenderer
+        XRayDetector, XRayBeam
+        Scintillator
+    }
+    class Scene["Scene and geometry"] {
+        <<scene module>>
+        SceneGraphNode
+        SceneGraphBinder
+        PolygonMesh and shapes
+    }
+    class Materials {
+        <<materials module>>
+        PhotonCrossSection
+        Mixture, AtomicElement
+        ElementSet, MaterialSet
+    }
+    class OpenGL["OpenGL layer"] {
+        <<opengl module>>
+        Context, ResourceManager
+        Shader, VBO
+        FramebufferObject
+    }
+    class Utilities["Utilities and exceptions"] {
+        <<utilities module>>
+        Image, Vec3, Matrix4x4
+        Logger, Exception
+    }
+
+    Application ..> Simulation : computes images
+    Application ..> Scene : builds the scene
+    Application ..> SimpleGVXR : or only this
+    SimpleGVXR ..> Simulation : wraps
+    SimpleGVXR ..> Scene : wraps
+    Simulation ..> Scene : draws its meshes
+    Simulation ..> OpenGL : draws with
+    Scene ..> Materials : what a mesh is made of
+    Scene ..> OpenGL : vertex buffers
+    Simulation ..> Utilities : images
