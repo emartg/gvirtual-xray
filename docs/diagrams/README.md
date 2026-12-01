@@ -25,6 +25,9 @@ The images are regenerated and reviewed whenever a release is about to come out,
 | Utilities and exceptions | [uml/utilities_and_exceptions.mmd](uml/utilities_and_exceptions.mmd) | [uml/utilities_and_exceptions.png](uml/utilities_and_exceptions.png) | The classes without relations among them, by group, and the exceptions |
 | The jobs of the continuous integration | [ci/jobs.mmd](ci/jobs.mmd) | [ci/jobs.png](ci/jobs.png) | At a glance, what the workflows `ci.yml` and `diagrams.yml` run: the two builds with their tests, the consumer test on Linux and Windows, and the check of the diagrams ([details](#the-continuous-integration)) |
 | The release flow | [releasing/release_flow.mmd](releasing/release_flow.mmd) | [releasing/release_flow.png](releasing/release_flow.png) | The four steps of a release and who does them, from the documents to the GitHub release ([details](#the-release-flow)) |
+| Timeline | [chronology/gvxr_timeline.mmd](chronology/gvxr_timeline.mmd) | [chronology/gvxr_timeline.png](chronology/gvxr_timeline.png) | The development of this repository by periods ([details](#the-chronograms)) |
+| From the import to the use from an application | [chronology/gvxr_gantt_integration.mmd](chronology/gvxr_gantt_integration.mmd) | [chronology/gvxr_gantt_integration.png](chronology/gvxr_gantt_integration.png) | The work from 14 September to 28 October 2026, by topic |
+| Towards the first release | [chronology/gvxr_gantt_release.mmd](chronology/gvxr_gantt_release.mmd) | [chronology/gvxr_gantt_release.png](chronology/gvxr_gantt_release.png) | The work from 17 November to 1 December 2026, by topic |
 
 ## Style
 
@@ -127,6 +130,15 @@ The releases of this repository are numbered from 0.1.0. The library keeps repor
 SHA-256) and `third-party-1` (the source archive of LibTIFF 4.4.0, checked by its MD5) are not versions of the library: they
 hold files that the build downloads. A published file is never replaced or deleted; new content is a new release, which the
 build files then name.
+
+### The chronograms
+
+The timeline and the two Gantt charts show what was done, from the commits of `main` since September 2026. A bar of a chart is
+a group of related commits, from the day of the first to the day of the last one, by commit date, and each commit of that
+time is in one bar. The two charts split at the weeks without commits between 28 October and 17 November, and give each topic
+the same color. The first Windows build with MinGW was made before this repository existed, so its days are an estimate,
+marked "est.". Nothing planned has a date. They are kept by hand: before a release, the work merged since the last update is
+added, and the release gets its bar and its row once it is made.
 
 ## Rendering
 

@@ -1,0 +1,34 @@
+%% Copyright (c) 2026-present, Eric Martínez Gamero, Universidad Rey Juan Carlos,
+%% All rights reserved. BSD 3-Clause License (see LICENSE).
+%% @author     Eric Martínez Gamero
+%% Each bar is a group of related commits of the main branch (git log --first-parent), from the first to the last day of
+%% the group, by commit date. One color for each topic (themeCSS), the same as in gvxr_gantt_integration. Kept by hand:
+%% the release gets its bar when it is merged.
+
+%%{init: {"theme": "base", "fontFamily": "Segoe UI, Helvetica, Arial, sans-serif", "themeVariables": {"fontFamily": "Segoe UI, Helvetica, Arial, sans-serif", "fontSize": "16px", "sectionBkgColor": "#f1f5f9", "altSectionBkgColor": "#ffffff", "sectionBkgColor2": "#f1f5f9", "gridColor": "#cbd5e1", "doneTaskTextColor": "#0f172a", "taskTextOutsideColor": "#0f172a", "taskTextDarkColor": "#0f172a"}, "themeCSS": "rect[id*=\"build_\"] { fill: #d9eaf6 !important; stroke: #1f4e79 !important; } rect[id*=\"app_\"] { fill: #e8f4e8 !important; stroke: #388e3c !important; } rect[id*=\"down_\"] { fill: #fff1dc !important; stroke: #d97706 !important; } rect[id*=\"slim_\"] { fill: #fde2e2 !important; stroke: #c0392b !important; } rect[id*=\"docs_\"] { fill: #ede7f6 !important; stroke: #5e35b1 !important; } .grid .tick line { stroke: #e2e8f0 !important; } ", "gantt": {"useWidth": 1200, "barHeight": 28, "barGap": 8, "fontSize": 15, "sectionFontSize": 15, "leftPadding": 250, "rightPadding": 40, "topPadding": 60}}}%%
+gantt
+    title Towards the first release (17 Nov to 1 Dec 2026)
+    dateFormat YYYY-MM-DD
+    axisFormat %d %b
+    tickInterval 1week
+    todayMarker off
+
+    section Use from an application
+    Shared GLEW, detector resize, Vulkan           :done, app_1, 2026-11-18, 2026-11-19
+    A quiet initialisation of GLEW                 :done, app_2, 2026-11-22, 2026-11-23
+
+    section Dependencies and downloads
+    zlib from addresses that last                  :done, down_3, 2026-11-17, 2026-11-18
+    Test data in a release, no Git LFS             :done, down_4, 2026-11-25, 2026-11-26
+    LibTIFF from a copy in a release               :done, down_5, 2026-11-29, 2026-11-30
+    The download of gzip checked                   :done, down_6, 2026-12-01, 2026-12-02
+
+    section A smaller repository
+    Unused upstream files and platforms removed    :done, slim_7, 2026-11-23, 2026-11-25
+    Upstream documents and packaging removed       :done, slim_8, 2026-11-26, 2026-11-27
+
+    section Documents, diagrams, and credits
+    The missing release diagram added              :done, docs_9, 2026-11-18, 2026-11-19
+    Own documentation                              :done, docs_10, 2026-11-25, 2026-11-26
+    The authors of the files credited              :done, docs_11, 2026-11-29, 2026-11-30
+    The diagrams redrawn and completed             :done, docs_12, 2026-11-30, 2026-12-02
