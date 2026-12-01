@@ -9,6 +9,7 @@ upstream gVirtualXRay that this repository is based on.
 ## [Unreleased]
 
 ### Added
+- An X-ray image of the Welsh dragon in the README, written by the demo `DemoDragon` (`docs/images/xray/`).
 - The documentation of this repository, written for it: a new `README.md` (with a notice that the repository is a downstream copy, badges, and the index of the documents), `NOTICE.md` (the upstream base and every difference), and, in `docs/`, `integration.md` (using the library from an application) and `limitations.md` (what is not supported, and the known issues).
 - The folder `docs/` for the maintainer's documents, with `docs/diagrams/` for the diagrams (Mermaid sources and rendered images side by side).
 - Diagrams in `docs/diagrams/`: the computation of an X-ray image, the data from the scene to the image, the dependencies, a timeline and two Gantt charts of the development, the classes of the core library (a UML set: an overview and the diagrams of its parts), the jobs of the continuous integration, and the release flow, with the script `docs/diagrams/diagrams.py` that renders them with a pinned Mermaid command-line tool and checks that every image has its source.

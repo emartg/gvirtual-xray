@@ -23,6 +23,13 @@ applies the Beer-Lambert law with the attenuation coefficients of the materials 
 is the image that the detector records: 3.3 ms for a detector of 256 by 128 pixels and four meshes on a GeForce GTX 1660
 SUPER, once the renderer is set up.
 
+![An X-ray image of the Welsh dragon, computed by the library](docs/images/xray/welsh_dragon.png)
+
+*The Welsh dragon mesh of the repository, as liquid water, in an X-ray image computed by the library: the energy that reaches
+each of the 256 x 256 pixels, darker where less arrives, mapped linearly to grey. The image is the one that the SimpleGVXR
+demo `DemoDragon` writes with its own settings. The Welsh Dragon mesh model was released by Bangor University, UK, for
+Eurographics 2011 ([credits](docs/sources.md)).*
+
 The library also offers the detector's energy response, scintillators, photon noise, the spectra of X-ray tubes (with
 XrayPhysics), CT acquisitions (projections and sinograms), and the reading and writing of images (MetaImage, TIFF, and
 others).
