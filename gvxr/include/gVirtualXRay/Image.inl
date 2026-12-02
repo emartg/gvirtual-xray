@@ -6026,8 +6026,9 @@ template<typename T> void Image<T>::saveMetaHeader(const std::string& aFileName,
 template<typename T> void Image<T>::saveMetaHeader(const char* aFileName, bool useDeflateCompressionIfPossible) const
 //-----------------------------------------------------------------------------
 {
-    // Open the file which will contain the meta header
-    std::ofstream meta_header(aFileName);
+    // Open the file which will contain the meta header. It is opened as binary because a .mha file also holds the data
+    // of the image, which a text stream changes on Windows (each byte 0x0A is written as two, 0x0D and 0x0A)
+    std::ofstream meta_header(aFileName, std::ios::binary);
 
     // The file is not open
     if (!meta_header.is_open())

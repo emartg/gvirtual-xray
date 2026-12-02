@@ -186,6 +186,8 @@ add_executable(TestImageClass       TestImageClass.cxx)
 add_executable(TestAABB       TestAABB.cxx)
 add_executable(TestXRayDetectorConstruction TestXRayDetectorConstruction.cxx)
 add_executable(TestShotNoise       TestShotNoise.cxx)
+# The data of the MetaImage files reach the disk byte for byte
+add_executable(TestMetaImage       TestMetaImage.cxx)
 
 
 list(APPEND GTest_LIBRARIES gtest gtest_main)
@@ -234,6 +236,7 @@ target_link_libraries(TestImageClass                      ${gVirtualXRay_LIBRARY
 target_link_libraries(TestAABB                            ${gVirtualXRay_LIBRARY} ${gVirtualXRay_LIBRARIES} ${optionalLibs} ${requiredLibs} ${GTest_LIBRARIES})
 target_link_libraries(TestXRayDetectorConstruction ${gVirtualXRay_LIBRARY} ${gVirtualXRay_LIBRARIES} ${optionalLibs} ${requiredLibs} ${GTest_LIBRARIES})
 target_link_libraries(TestShotNoise                            ${gVirtualXRay_LIBRARY} ${gVirtualXRay_LIBRARIES} ${optionalLibs} ${requiredLibs} ${GTest_LIBRARIES})
+target_link_libraries(TestMetaImage ${gVirtualXRay_LIBRARY} ${gVirtualXRay_LIBRARIES} ${optionalLibs} ${requiredLibs} ${GTest_LIBRARIES})
 
 
 # Add dependencies
@@ -277,6 +280,7 @@ ADD_DEPENDENCIES(TestImageClass                         gVirtualXRay)
 ADD_DEPENDENCIES(TestAABB                               gVirtualXRay)
 ADD_DEPENDENCIES(TestXRayDetectorConstruction gVirtualXRay)
 ADD_DEPENDENCIES(TestShotNoise                               gVirtualXRay)
+ADD_DEPENDENCIES(TestMetaImage gVirtualXRay)
 
 ADD_DEPENDENCIES(TestPhotonCrossSection   gVirtualXRay)
 ADD_DEPENDENCIES(TestTissueMaterial   gVirtualXRay)
@@ -321,6 +325,7 @@ IF (NOT USE_SYSTEM_GTEST)
     ADD_DEPENDENCIES(TestAABB                               googletest)
     ADD_DEPENDENCIES(TestXRayDetectorConstruction googletest)
     ADD_DEPENDENCIES(TestShotNoise                               googletest)
+    ADD_DEPENDENCIES(TestMetaImage googletest)
 
     ADD_DEPENDENCIES(TestPhotonCrossSection   googletest)
     ADD_DEPENDENCIES(TestTissueMaterial   googletest)
@@ -367,6 +372,7 @@ add_test (TestImageClass                       TestImageClass)
 add_test (TestAABB                             TestAABB)
 add_test (TestXRayDetectorConstruction         TestXRayDetectorConstruction)
 add_test (TestShotNoise                             TestShotNoise)
+add_test (TestMetaImage                   TestMetaImage)
 
 # Labels: "cpu" tests run without an OpenGL context (ctest -L cpu), "opengl" tests need one (ctest -L opengl)
 SET (CPU_TESTS
@@ -378,6 +384,7 @@ SET (CPU_TESTS
     TestMassAttenuationCoefficients
     TestAABB
     TestXRayDetectorConstruction
+    TestMetaImage
 )
 SET (OPENGL_TESTS
     TestOpenGLContext
