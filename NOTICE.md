@@ -54,6 +54,8 @@ gives the details of each change.
 - `initialiseGLEW()` and `initializeGLEW()` take a verbose level, 0 by default, so that the line `Initialise GLEW` is no
   longer printed at each context.
 - The logger writes to the console as well as to its file.
+- The header of a MetaImage file is written as binary: gVirtualXRay 2.1.0 wrote it as text, so that on Windows the
+  data of a `.mha` file, which follow the header in the same file, were damaged.
 - On Windows, a context is requested from GLFW and OpenGL only; GLX and EGL stay the fallbacks on the other platforms.
 
 ### SimpleGVXR and Its Demos
@@ -66,7 +68,8 @@ gives the details of each change.
 
 - The tests are labelled `cpu` (no OpenGL context needed) and `opengl`.
 - New tests: `TestAdoptCurrentContext` (an application's context), `TestDetectorResize` (a renderer initialised again for
-  a new number of pixels), and the consumer project (`gvxr/tests/consumer`, the library used with `add_subdirectory`).
+  a new number of pixels), `TestMetaImage` (the data of the saved MetaImage files), and the consumer project
+  (`gvxr/tests/consumer`, the library used with `add_subdirectory`).
 - A continuous integration on GitHub Actions builds and tests the library on Linux (GCC, with the OpenGL tests on a virtual
   display) and Windows (MinGW GCC, the tests that need no OpenGL context), and builds the consumer project with the system packages of Linux and of MSYS2.
 

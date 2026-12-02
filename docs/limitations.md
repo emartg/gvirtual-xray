@@ -40,6 +40,41 @@ downloaded Boost) are not installed.
 ([integration.md](integration.md)); the consumer project of the continuous integration does it. To try SimpleGVXR by hand, use
 its demos ([build_instructions.md](build_instructions.md#simplegvxr-and-its-demos)).
 
+### Compressed MetaImage files cannot be loaded
+
+**Effect.** The library saves `.mha` and `.mhd` files with compressed data when it is asked to, but it cannot load them: the
+loading stops with the message that the file is too small to hold the data.
+
+**Cause.** The code of gVirtualXRay 2.1.0, unchanged here: its loader reads the data as they are in the file, and the code
+that decompresses them is commented out.
+
+**Workaround.** Save without compression, the default. The `.raw.gz` file of a compressed `.mhd` image is a gzip file: it can
+be decompressed with `gzip`, and the header then needs `CompressedData = False` and the new name in `ElementDataFile`.
+
+### A data file that starts with the byte 0x0A loads shifted
+
+**Effect.** When the first byte of the `.raw` file of a `.mhd` image, or of a file given to `loadRAW`, is 0x0A, the data are
+read from the second byte: the values of the loaded image are wrong, without an error. It depends on the value of the
+first pixel.
+
+**Cause.** The code of gVirtualXRay 2.1.0, unchanged here: the loader skips a first byte 0x0A, the end of the last line of
+the header of a `.mha` file, in the files that hold only data too.
+
+**Workaround.** Save the image as `.mha`: its data follow the byte 0x0A that the loader skips, and are read from their first
+byte.
+
+### The request to compress is ignored when `Image::save()` gets a `std::string` file name
+
+**Effect.** `Image::save(const std::string&, ...)` called with `true` for the compression writes the file without compression
+(`CompressedData = False`) and says nothing. SimpleGVXR saves its images through it, so the compression argument of its
+save functions has no effect.
+
+**Cause.** The code of gVirtualXRay 2.1.0, unchanged here: that function does not pass the argument on to the function that
+takes a `const char*`.
+
+**Workaround.** None is needed to use the files, which are valid and only larger. `saveMHA()`, `saveMHD()`, and `save()` with a
+`const char*` file name do compress, but the library cannot load what they write (see above).
+
 ### `SGVXR_TestAcquisitionFile` fails at its cases `BHPI` and `distances`
 
 **Effect.** On Windows with a graphics card, two cases of a SimpleGVXR test fail. In `BHPI`, the beam hardening index rises
