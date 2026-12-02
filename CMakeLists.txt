@@ -331,60 +331,58 @@ ENDIF (BUILD_TESTING)
 
 
 # GLFW ########################################################################
-# GLFW3 is required for either testing or SimpleGVXR
+# GLFW3 is required whenever USE_GLFW is on: the library includes its header (HAS_GLFW), and the tests and SimpleGVXR link it.
 IF (USE_GLFW AND NOT EMSCRIPTEN)
-    IF (BUILD_SIMPLEGVXR OR BUILD_TESTING)
-        # Use system library
-        IF (USE_SYSTEM_GLFW)
-            FIND_LIBRARY(GLFW3_LIBRARY NAMES glfw3)
+    # Use system library
+    IF (USE_SYSTEM_GLFW)
+        FIND_LIBRARY(GLFW3_LIBRARY NAMES glfw3)
 
-            IF (GLFW3_LIBRARY)
-                FIND_PACKAGE(glfw3)
-            ENDIF (GLFW3_LIBRARY)
-        ENDIF (USE_SYSTEM_GLFW)
+        IF (GLFW3_LIBRARY)
+            FIND_PACKAGE(glfw3)
+        ENDIF (GLFW3_LIBRARY)
+    ENDIF (USE_SYSTEM_GLFW)
 
-        # The system library was not found
-        # Build GLFW3 instead
-        IF (NOT glfw3_FOUND OR NOT USE_SYSTEM_GLFW)
-            MESSAGE (STATUS "Build GLFW3")
-            #SET(CMAKE_MODULE_PATH ${CMAKE_MODULE_PATH} ${CMAKE_CURRENT_SOURCE_DIR})
-            SET (USE_SYSTEM_GLFW OFF)
-            INCLUDE(cmake/BuildGlfw.cmake)
-            build_glfw( glfw
-                    ${CMAKE_INSTALL_PREFIX}/contrib  ${PROJECT_BINARY_DIR})
+    # The system library was not found
+    # Build GLFW3 instead
+    IF (NOT glfw3_FOUND OR NOT USE_SYSTEM_GLFW)
+        MESSAGE (STATUS "Build GLFW3")
+        #SET(CMAKE_MODULE_PATH ${CMAKE_MODULE_PATH} ${CMAKE_CURRENT_SOURCE_DIR})
+        SET (USE_SYSTEM_GLFW OFF)
+        INCLUDE(cmake/BuildGlfw.cmake)
+        build_glfw( glfw
+                ${CMAKE_INSTALL_PREFIX}/contrib  ${PROJECT_BINARY_DIR})
 
-            # Dependencies (really needed by Ninja, GNU Make and MS VC++ are not so picky)
-            # IF (UNIX AND NOT APPLE)
-            #     add_custom_target(glfw-libs
-            #         BYPRODUCTS "${CMAKE_INSTALL_PREFIX}/third_party/lib64/libglfw3.a"
-            #         COMMAND ""
-            #         DEPENDS glfw
-            #     )
-            # ENDIF (UNIX AND NOT APPLE)
+        # Dependencies (really needed by Ninja, GNU Make and MS VC++ are not so picky)
+        # IF (UNIX AND NOT APPLE)
+        #     add_custom_target(glfw-libs
+        #         BYPRODUCTS "${CMAKE_INSTALL_PREFIX}/third_party/lib64/libglfw3.a"
+        #         COMMAND ""
+        #         DEPENDS glfw
+        #     )
+        # ENDIF (UNIX AND NOT APPLE)
 
-            # IF (APPLE)
-            #     add_custom_target(glfw-libs
-            #         BYPRODUCTS "${CMAKE_INSTALL_PREFIX}/third_party/lib64/libglfw3.a"
-            #         COMMAND ""
-            #         DEPENDS glfw
-            #     )
-            # ENDIF (APPLE)
+        # IF (APPLE)
+        #     add_custom_target(glfw-libs
+        #         BYPRODUCTS "${CMAKE_INSTALL_PREFIX}/third_party/lib64/libglfw3.a"
+        #         COMMAND ""
+        #         DEPENDS glfw
+        #     )
+        # ENDIF (APPLE)
 
-            # IF (WINDOWS)
-            #     add_custom_target(glfw-libs
-            #         BYPRODUCTS "${CMAKE_INSTALL_PREFIX}/third_party/lib/glfw3.lib"
-            #         COMMAND ""
-            #         DEPENDS glfw
-            #     )
-            # ENDIF (WINDOWS)
+        # IF (WINDOWS)
+        #     add_custom_target(glfw-libs
+        #         BYPRODUCTS "${CMAKE_INSTALL_PREFIX}/third_party/lib/glfw3.lib"
+        #         COMMAND ""
+        #         DEPENDS glfw
+        #     )
+        # ENDIF (WINDOWS)
 
-            #ADD_DEPENDENCIES(gvxr glfw-libs)
+        #ADD_DEPENDENCIES(gvxr glfw-libs)
 
-            SET (BUILD_GLFW ON)
-        ENDIF (NOT glfw3_FOUND OR NOT USE_SYSTEM_GLFW)
+        SET (BUILD_GLFW ON)
+    ENDIF (NOT glfw3_FOUND OR NOT USE_SYSTEM_GLFW)
 
-        include(cmake/configureGlfw.cmake)
-    ENDIF ()
+    include(cmake/configureGlfw.cmake)
 ENDIF (USE_GLFW AND NOT EMSCRIPTEN)
 
 
