@@ -40,6 +40,8 @@ gives the details of each change.
 - LibTIFF is downloaded from a copy of its source archive in the release `third-party-1` of this repository, then from its
   own server, with upstream's checksum.
 - A project can choose a shared GLEW (`GLEW_USE_STATIC_LIBS` off); the static GLEW stays the default.
+- GLFW is configured whenever `USE_GLFW` is on, not only for the tests and SimpleGVXR, so that the library alone can be
+  configured with it.
 - Vulkan is looked for only when GLFW is used, because its types come from the GLFW header.
 - Git LFS is not needed: the two large reference files of `TestSinogramFromMesh` are downloaded from the release
   `test-data-1` of this repository, and the other test data are plain files.
