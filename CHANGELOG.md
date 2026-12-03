@@ -8,6 +8,9 @@ upstream gVirtualXRay that this repository is based on.
 
 ## [Unreleased]
 
+### Changed
+- The chronograms in `docs/diagrams/chronology/` date the release v0.1.0: the timeline has its row, and the Gantt chart of the release work its bar.
+
 ## [0.1.0] - 2026-12-03
 
 The first release of this repository, compared with gVirtualXRay 2.1.0, its base: the build works with MinGW-w64 and from
