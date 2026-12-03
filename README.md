@@ -77,7 +77,7 @@ ctest --test-dir build -L cpu --output-on-failure
 ctest --test-dir build -L opengl -E "TestOpenGLContext|TestCubeSource" --timeout 900 --output-on-failure
 ```
 
-The first configuration takes several minutes. The tests labelled `cpu` (8) need no OpenGL context; the ones labelled
+The first configuration takes several minutes. The tests labelled `cpu` (9) need no OpenGL context; the ones labelled
 `opengl` need a graphics card, or a virtual display with Mesa on Linux. The full instructions, for Windows too, with
 SimpleGVXR and the Troubleshooting, are in [docs/build_instructions.md](docs/build_instructions.md).
 

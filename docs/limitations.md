@@ -75,27 +75,54 @@ takes a `const char*`.
 **Workaround.** None is needed to use the files, which are valid and only larger. `saveMHA()`, `saveMHD()`, and `save()` with a
 `const char*` file name do compress, but the library cannot load what they write (see above).
 
-### `SGVXR_TestAcquisitionFile` fails at its cases `BHPI` and `distances`
+### `SGVXR_TestAcquisitionFile` fails now and then at its cases `BHPI` and `distances`
 
-**Effect.** On Windows with a graphics card, two cases of a SimpleGVXR test fail. In `BHPI`, the beam hardening index rises
-between two thicknesses of aluminium where the test expects it to decrease (between 1.2 and 1.3 mm, from 0.4135 to 0.4150, in
-the run of 2026-11-25; between 1.1 and 1.2 mm in an earlier run). In `distances`, the object-to-detector distance is not within
-0.1 mm of the expected 1 mm. Under Mesa on Linux, the test passed in one run and failed at `distances` in another.
+**Effect.** On Windows with a graphics card, this SimpleGVXR test passes in some runs and fails in others, at one of two cases. In
+`BHPI`, the beam hardening index rises between two thicknesses of aluminium where the test expects it to decrease (between 1.2
+and 1.3 mm, from 0.4135 to 0.4150, in a run of 2026-11-25). In `distances`, the object-to-detector distance is not within 0.1
+mm of the expected 1 mm. On a GeForce GTX 1660 SUPER, the test alone failed in 10 of 15 runs on 2026-12-01 (`BHPI` 7 times,
+`distances` once, both twice) and in 7 of 10 runs on 2026-12-03 (`BHPI` 5 times, `distances` twice). Under Mesa on Linux, it
+passed in most runs and failed at `distances` in one.
 
-**Cause.** The physics of upstream gVirtualXRay 2.1.0, unchanged here; not investigated further.
+**Cause.** The physics of upstream gVirtualXRay 2.1.0, unchanged here; not investigated further. The result of a run is not
+the same from one run to the next.
 
-**Workaround.** None needed to use the library; the core library's tests are not affected, and the continuous integration does
-not build SimpleGVXR.
+**Workaround.** Run it again (`ctest -R SGVXR_TestAcquisitionFile`). The core library's tests are not affected, and the
+continuous integration does not build SimpleGVXR.
+
+### Two other SimpleGVXR tests have stopped with a segmentation fault on Windows
+
+**Effect.** On Windows with a graphics card, `SGVXR_TestIsoSurface` stopped with a segmentation fault in 1 of 15 runs on
+2026-12-01 (in its case `TestIsoSurface2`, the one that uses an OpenGL compute shader) and once more in a run of all the
+tests, and `SGVXR_TestMassAttenuationCoefficients` once in a run of all the tests on 2026-12-02 (and in none of 15 runs
+alone). Both passed in the six runs of all the SimpleGVXR tests on 2026-12-03.
+
+**Cause.** Not established; the code of upstream gVirtualXRay 2.1.0, unchanged here.
+
+**Workaround.** Run the test again.
 
 ### Two SimpleGVXR tests fail under Mesa's software renderer
 
-**Effect.** On Linux under Xvfb with Mesa 26.0.8 (llvmpipe), `SGVXR_TestBeerLambertLawMonoChromatic` and `SGVXR_TestIsoSurface`
-fail. Neither reads a data file.
+**Effect.** On Linux under Xvfb with Mesa's software renderer (llvmpipe), `SGVXR_TestBeerLambertLawMonoChromatic` and
+`SGVXR_TestIsoSurface` fail. Neither reads a data file.
 
-**Cause.** Not established; they fail in the same way on the previous state of the repository, so they come from the
+**Cause.** Not established; they fail in the same way on the earlier states of the repository, so they come from the
 environment (the software renderer), not from a change of the code.
 
 **Workaround.** Run the SimpleGVXR tests on a graphics card.
+
+### `TestShotNoise` fails now and then
+
+**Effect.** `TestShotNoise` (label `opengl`) fails in some runs with the message of its check of the maximum value. On Windows
+with a GeForce GTX 1660 SUPER, it failed once in a run of all the tests and in 1 of 100 further runs on 2026-12-01. The
+continuous integration runs it on Linux.
+
+**Cause.** The test of upstream gVirtualXRay 2.1.0, unchanged here: it compares the average, the standard deviation, and the
+maximum of the noisy image that the library computes with those of a noisy image that the test draws itself from
+`std::random_device`, within 5 % or an absolute difference of 1 (1.5 for the maximum). The maximum of random draws differs from
+one run to the next.
+
+**Workaround.** Run it again (`ctest -R TestShotNoise`); on a pull request, run the failed job again.
 
 ### Two core tests need a graphics card
 
