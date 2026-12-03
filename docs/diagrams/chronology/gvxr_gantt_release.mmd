@@ -3,7 +3,7 @@
 %% @author     Eric Martínez Gamero
 %% Each bar is a group of related commits of the main branch (git log --first-parent), from the first to the last day of
 %% the group, by commit date. One color for each topic (themeCSS), the same as in gvxr_gantt_integration. Kept by hand:
-%% the release gets its bar when it is merged.
+%% each release gets its bar once it is made.
 
 %%{init: {"theme": "base", "fontFamily": "Segoe UI, Helvetica, Arial, sans-serif", "themeVariables": {"fontFamily": "Segoe UI, Helvetica, Arial, sans-serif", "fontSize": "16px", "sectionBkgColor": "#f1f5f9", "altSectionBkgColor": "#ffffff", "sectionBkgColor2": "#f1f5f9", "gridColor": "#cbd5e1", "doneTaskTextColor": "#0f172a", "taskTextOutsideColor": "#0f172a", "taskTextDarkColor": "#0f172a"}, "themeCSS": "rect[id*=\"build_\"] { fill: #d9eaf6 !important; stroke: #1f4e79 !important; } rect[id*=\"app_\"] { fill: #e8f4e8 !important; stroke: #388e3c !important; } rect[id*=\"down_\"] { fill: #fff1dc !important; stroke: #d97706 !important; } rect[id*=\"slim_\"] { fill: #fde2e2 !important; stroke: #c0392b !important; } rect[id*=\"docs_\"] { fill: #ede7f6 !important; stroke: #5e35b1 !important; } .grid .tick line { stroke: #e2e8f0 !important; } ", "gantt": {"useWidth": 1200, "barHeight": 28, "barGap": 8, "fontSize": 15, "sectionFontSize": 15, "leftPadding": 250, "rightPadding": 40, "topPadding": 60}}}%%
 gantt
@@ -34,3 +34,4 @@ gantt
     Own documentation                              :done, docs_10, 2026-11-25, 2026-11-26
     The authors of the files credited              :done, docs_11, 2026-11-29, 2026-11-30
     The diagrams redrawn and completed             :done, docs_12, 2026-11-30, 2026-12-02
+    Release v0.1.0                                 :done, docs_15, 2026-12-03, 2026-12-04
