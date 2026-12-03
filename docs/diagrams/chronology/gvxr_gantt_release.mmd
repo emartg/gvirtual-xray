@@ -7,7 +7,7 @@
 
 %%{init: {"theme": "base", "fontFamily": "Segoe UI, Helvetica, Arial, sans-serif", "themeVariables": {"fontFamily": "Segoe UI, Helvetica, Arial, sans-serif", "fontSize": "16px", "sectionBkgColor": "#f1f5f9", "altSectionBkgColor": "#ffffff", "sectionBkgColor2": "#f1f5f9", "gridColor": "#cbd5e1", "doneTaskTextColor": "#0f172a", "taskTextOutsideColor": "#0f172a", "taskTextDarkColor": "#0f172a"}, "themeCSS": "rect[id*=\"build_\"] { fill: #d9eaf6 !important; stroke: #1f4e79 !important; } rect[id*=\"app_\"] { fill: #e8f4e8 !important; stroke: #388e3c !important; } rect[id*=\"down_\"] { fill: #fff1dc !important; stroke: #d97706 !important; } rect[id*=\"slim_\"] { fill: #fde2e2 !important; stroke: #c0392b !important; } rect[id*=\"docs_\"] { fill: #ede7f6 !important; stroke: #5e35b1 !important; } .grid .tick line { stroke: #e2e8f0 !important; } ", "gantt": {"useWidth": 1200, "barHeight": 28, "barGap": 8, "fontSize": 15, "sectionFontSize": 15, "leftPadding": 250, "rightPadding": 40, "topPadding": 60}}}%%
 gantt
-    title Towards the first release (17 Nov to 1 Dec 2026)
+    title Towards the first release (17 Nov to 3 Dec 2026)
     dateFormat YYYY-MM-DD
     axisFormat %d %b
     tickInterval 1week
@@ -16,6 +16,8 @@ gantt
     section Use from an application
     Shared GLEW, detector resize, Vulkan           :done, app_1, 2026-11-18, 2026-11-19
     A quiet initialisation of GLEW                 :done, app_2, 2026-11-22, 2026-11-23
+    MetaImage files written as binary              :done, app_13, 2026-12-02, 2026-12-03
+    GLFW configured for the library alone          :done, app_14, 2026-12-03, 2026-12-04
 
     section Dependencies and downloads
     zlib from addresses that last                  :done, down_3, 2026-11-17, 2026-11-18
