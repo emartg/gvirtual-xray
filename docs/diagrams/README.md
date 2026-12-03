@@ -27,7 +27,7 @@ The images are regenerated and reviewed whenever a release is about to come out,
 | The release flow | [releasing/release_flow.mmd](releasing/release_flow.mmd) | [releasing/release_flow.png](releasing/release_flow.png) | The four steps of a release and who does them, from the documents to the GitHub release ([details](#the-release-flow)) |
 | Timeline | [chronology/gvxr_timeline.mmd](chronology/gvxr_timeline.mmd) | [chronology/gvxr_timeline.png](chronology/gvxr_timeline.png) | The development of this repository by periods ([details](#the-chronograms)) |
 | From the import to the use from an application | [chronology/gvxr_gantt_integration.mmd](chronology/gvxr_gantt_integration.mmd) | [chronology/gvxr_gantt_integration.png](chronology/gvxr_gantt_integration.png) | The work from 14 September to 28 October 2026, by topic |
-| Towards the first release | [chronology/gvxr_gantt_release.mmd](chronology/gvxr_gantt_release.mmd) | [chronology/gvxr_gantt_release.png](chronology/gvxr_gantt_release.png) | The work from 17 November to 1 December 2026, by topic |
+| Towards the first release | [chronology/gvxr_gantt_release.mmd](chronology/gvxr_gantt_release.mmd) | [chronology/gvxr_gantt_release.png](chronology/gvxr_gantt_release.png) | The work from 17 November to 3 December 2026, by topic |
 
 ## Style
 
