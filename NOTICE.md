@@ -18,6 +18,10 @@ changed add the maintainer's copyright line after them, the files that it create
 file with lines of another contributor of gVirtualXRay 2.1.0 names that contributor. Upstream gVirtualXRay has moved on
 since 2.1.0; this repository does not follow it, and none of its later changes are included.
 
+The releases of this repository have their own numbers, from 0.1.0 ([CHANGELOG.md](CHANGELOG.md)). The library keeps the
+version of its code base, 2.1.0: it is the version that it reports (the macros `gVirtualXRay_VERSION_*` of its generated
+configuration header, and `getVersionOfCoreGVXR()` of SimpleGVXR).
+
 ## The Differences
 
 The X-ray computation and the physics are those of 2.1.0. The differences are listed by area; [CHANGELOG.md](CHANGELOG.md)

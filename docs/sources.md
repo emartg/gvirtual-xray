@@ -44,7 +44,7 @@ application that builds only the core library needs a subset of them (no GLFW, n
 | [GLEW](https://github.com/nigels-com/glew) | 2.2.0 | Milan Ikits and the GLEW contributors | The GLEW license (modified BSD), with Mesa (MIT-style) and Khronos (MIT-style) parts | Verified (the project's license file) |
 | [Assimp](https://github.com/assimp/assimp) | 5.4.0 | The assimp team | BSD 3-Clause | Verified |
 | [zlib](https://github.com/madler/zlib) | 1.3.2 | Jean-loup Gailly and Mark Adler | The zlib license | Verified |
-| [GLFW](https://www.glfw.org) | 3.3.10 (windows and contexts, for SimpleGVXR and the tests) | Marcus Geelnard and the GLFW contributors | zlib License | Verified |
+| [GLFW](https://www.glfw.org) | 3.3.10 (windows and contexts, when `USE_GLFW` is on) | Marcus Geelnard and the GLFW contributors | zlib License | Verified |
 | [GoogleTest](https://github.com/google/googletest) | 1.17.0 (tests) | Google | BSD 3-Clause | Verified |
 | [LibTIFF](https://libtiff.gitlab.io/libtiff/) | 4.4.0 (its source archive is also kept, unchanged, in the release `third-party-1` of this repository) | Sam Leffler, Silicon Graphics, and contributors | The LibTIFF license (permissive) | Verified |
 | [FreeType](https://freetype.org) | 2.14.1 | The FreeType Project | The FreeType License (BSD-style, with a credit clause) or the GNU GPL version 2, at the user's choice | Verified |
