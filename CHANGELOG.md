@@ -10,6 +10,7 @@ upstream gVirtualXRay that this repository is based on.
 
 ### Changed
 - The chronograms in `docs/diagrams/chronology/` date the release v0.1.0: the timeline has its row, and the Gantt chart of the release work its bar.
+- The seven class diagrams in `docs/diagrams/uml/` give each block the color of its kind of class, and have a legend of the colors and the arrows. Relations that did not match the code are corrected, and `utilities_and_exceptions` shows its classes with their members and relations. `docs/diagrams/README.md` describes the style.
 
 ## [0.1.0] - 2026-12-03
 

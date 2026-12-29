@@ -2,36 +2,51 @@
 %% All rights reserved. BSD 3-Clause License (see LICENSE).
 %% @author     Eric Martínez Gamero
 %% Part of the scene and geometry module: the anatomical meshes. PolygonMesh is detailed in scene_module.
+%% Every block is a mesh: the color sets apart the only class whose isSoftTissue() returns false.
 
-%%{init: {"layout": "elk", "theme": "base", "fontFamily": "Segoe UI, Arial, sans-serif", "themeVariables": {"fontFamily": "Segoe UI, Arial, sans-serif", "fontSize": "16px", "lineColor": "#44546a", "edgeLabelBackground": "#ffffff"}, "class": {"useMaxWidth": false}}}%%
+%%{init: {"layout": "elk", "theme": "base", "fontFamily": "Segoe UI, Arial, sans-serif", "themeVariables": {"fontFamily": "Segoe UI, Arial, sans-serif", "fontSize": "16px", "lineColor": "#44546a", "edgeLabelBackground": "#ffffff", "noteBkgColor": "#ffffff", "noteBorderColor": "#8c8c8c"}, "class": {"useMaxWidth": false}}}%%
 classDiagram
     direction LR
     class PolygonMesh {
         <<scene>>
+        +display()
     }
     class AnatomicalMesh {
-        <<scene>>
+        <<scene, abstract>>
+        #m_label
+        +initialize()*
+        +isTransparent()* bool
+        +isSoftTissue()* bool
     }
     class SkinMesh {
         <<scene>>
+        +isTransparent() bool
+        +isSoftTissue() bool
     }
     class InternalOrganMesh {
-        <<scene>>
+        <<scene, abstract>>
+        +isTransparent() bool
+        +splitFaces()
     }
     class BoneMesh {
         <<scene>>
+        +isSoftTissue() bool
     }
     class SoftTissueMesh {
         <<scene>>
+        +isSoftTissue() bool
     }
     class DiaphragmMesh {
         <<scene>>
+        #m_label = diaphragm
     }
     class LiverMesh {
         <<scene>>
+        #m_label = liver
     }
     class LungsMesh {
         <<scene>>
+        #m_label = lungs
     }
 
     PolygonMesh <|-- AnatomicalMesh
@@ -42,3 +57,13 @@ classDiagram
     SoftTissueMesh <|-- DiaphragmMesh
     SoftTissueMesh <|-- LiverMesh
     SoftTissueMesh <|-- LungsMesh
+    note "<b>Colors of the blocks</b><br/><span style='border:1px solid #c9a227'><span style='color:#fff2cc'>███</span></span>&nbsp; <b>Scene and geometry</b><br/><span style='border:1px solid #9c7f4f'><span style='color:#efe6d8'>███</span></span>&nbsp; <b>Bone</b> (not soft tissue)<br/><span style='border:1px dashed #8c8c8c'><span style='color:#ffffff'>███</span></span>&nbsp; <b>Detailed in another diagram</b><br/><br/><b>Arrows</b><br/>• hollow triangle: derives from"
+    style PolygonMesh fill:#fff2cc,stroke:#c9a227,stroke-dasharray:6 4
+    style AnatomicalMesh fill:#fff2cc,stroke:#c9a227,stroke-width:2px
+    style SkinMesh fill:#fff2cc,stroke:#c9a227
+    style InternalOrganMesh fill:#fff2cc,stroke:#c9a227
+    style BoneMesh fill:#efe6d8,stroke:#9c7f4f
+    style SoftTissueMesh fill:#fff2cc,stroke:#c9a227
+    style DiaphragmMesh fill:#fff2cc,stroke:#c9a227
+    style LiverMesh fill:#fff2cc,stroke:#c9a227
+    style LungsMesh fill:#fff2cc,stroke:#c9a227

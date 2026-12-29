@@ -2,27 +2,32 @@
 %% All rights reserved. BSD 3-Clause License (see LICENSE).
 %% @author     Eric Martínez Gamero
 %% Module: scene and geometry (the block "Scene and geometry" of architecture_overview).
-%% The anatomical meshes are in anatomical_meshes.
+%% The anatomical meshes are in anatomical_meshes. The classes with a dashed border are detailed in another diagram:
+%% PhotonCrossSection in materials_module and VBO in opengl_module.
 
-%%{init: {"layout": "elk", "theme": "base", "fontFamily": "Segoe UI, Arial, sans-serif", "themeVariables": {"fontFamily": "Segoe UI, Arial, sans-serif", "fontSize": "16px", "lineColor": "#44546a", "edgeLabelBackground": "#ffffff"}, "class": {"useMaxWidth": false}}}%%
+%%{init: {"layout": "elk", "theme": "base", "fontFamily": "Segoe UI, Arial, sans-serif", "themeVariables": {"fontFamily": "Segoe UI, Arial, sans-serif", "fontSize": "16px", "lineColor": "#44546a", "edgeLabelBackground": "#ffffff", "noteBkgColor": "#ffffff", "noteBorderColor": "#8c8c8c"}, "class": {"useMaxWidth": false}}}%%
 classDiagram
     direction TB
     class SceneGraphBinder {
         <<scene>>
         +loadSceneGraph(file, unit)
+        +getNode(label) SceneGraphNode
     }
     class AssimpSceneGraphBinder {
         <<scene>>
+        +loadSceneGraph(file, unit)
     }
     class OpenSceneGraphBinder {
         <<scene, optional>>
+        +loadSceneGraph(file, unit)
     }
     class GeodeFinder {
         <<scene, optional>>
+        +getNodeList()
     }
     class SceneGraphNode {
         <<scene>>
-        +addChild(...)
+        +addChild(label, mesh, position)
         +setLocalTransformation(matrix)
         +setGeometry(mesh)
     }
@@ -35,31 +40,42 @@ classDiagram
     }
     class Material {
         <<scene>>
-        display colours
+        #m_p_ambient_colour
+        #m_p_diffuse_colour
+        #m_p_specular_colour
+        #m_shininess
     }
     class SphereMesh {
         <<scene>>
+        +create(...)
     }
     class CubeMesh~T~ {
         <<scene>>
+        +create(...)
     }
     class CuboidMesh~T~ {
         <<scene>>
+        +create(...)
     }
     class CylinderMesh~T~ {
         <<scene>>
+        +create(...)
     }
     class LineMesh~T~ {
         <<scene>>
+        +create(...)
     }
     class StepWedgeMesh~T~ {
         <<scene>>
+        +create(...)
     }
     class PhotonCrossSection {
         <<materials>>
+        +getMu(energy)
     }
     class VBO {
         <<opengl>>
+        +display()*
     }
 
     SceneGraphBinder <|-- AssimpSceneGraphBinder
@@ -78,3 +94,19 @@ classDiagram
     PolygonMesh <|-- CylinderMesh
     PolygonMesh <|-- LineMesh
     PolygonMesh <|-- StepWedgeMesh
+    note "<b>Colors of the blocks</b><br/><span style='border:1px solid #c9a227'><span style='color:#fff2cc'>███</span></span>&nbsp; <b>Scene and geometry</b><br/><span style='border:1px solid #5e9c3a'><span style='color:#e2f0d9'>███</span></span>&nbsp; <b>Materials</b> (attenuation)<br/><span style='border:1px solid #d07a3a'><span style='color:#fbe5d6'>███</span></span>&nbsp; <b>OpenGL layer</b><br/><span style='border:1px solid #8c8c8c'><span style='color:#f2f2f2'>███</span></span>&nbsp; <b>Data</b> (plain values)<br/><span style='border:1px dashed #8c8c8c'><span style='color:#ffffff'>███</span></span>&nbsp; <b>Detailed in another diagram</b><br/><br/><b>Arrows</b><br/>• hollow triangle: derives from<br/>• filled diamond: owns<br/>• plain arrow: refers to"
+    style SceneGraphBinder fill:#fff2cc,stroke:#c9a227
+    style AssimpSceneGraphBinder fill:#fff2cc,stroke:#c9a227
+    style OpenSceneGraphBinder fill:#fff2cc,stroke:#c9a227
+    style GeodeFinder fill:#fff2cc,stroke:#c9a227
+    style SceneGraphNode fill:#fff2cc,stroke:#c9a227
+    style PolygonMesh fill:#fff2cc,stroke:#c9a227,stroke-width:2px
+    style Material fill:#f2f2f2,stroke:#8c8c8c
+    style SphereMesh fill:#fff2cc,stroke:#c9a227
+    style CubeMesh fill:#fff2cc,stroke:#c9a227
+    style CuboidMesh fill:#fff2cc,stroke:#c9a227
+    style CylinderMesh fill:#fff2cc,stroke:#c9a227
+    style LineMesh fill:#fff2cc,stroke:#c9a227
+    style StepWedgeMesh fill:#fff2cc,stroke:#c9a227
+    style PhotonCrossSection fill:#e2f0d9,stroke:#5e9c3a,stroke-dasharray:6 4
+    style VBO fill:#fbe5d6,stroke:#d07a3a,stroke-dasharray:6 4

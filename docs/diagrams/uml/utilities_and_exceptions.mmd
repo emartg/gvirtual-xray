@@ -1,49 +1,120 @@
 %% Copyright (c) 2026-present, Eric Martínez Gamero, Universidad Rey Juan Carlos,
 %% All rights reserved. BSD 3-Clause License (see LICENSE).
 %% @author     Eric Martínez Gamero
-%% Module: utilities and exceptions (the block "Utilities and exceptions" of architecture_overview). Its classes have no
-%% relations among them (a catalogue), so each block lists the classes of one group. The free functions of Utilities.h and
-%% OpenGLUtilities.h are not classes and are not drawn.
+%% Module: utilities and exceptions (the block "Utilities and exceptions" of architecture_overview). The free functions of
+%% Utilities.h and OpenGLUtilities.h are not classes and are not drawn. The classes with a dashed border are detailed in
+%% scene_module. The ten exceptions share one block, because each one only makes its message.
 
-%%{init: {"layout": "elk", "theme": "base", "fontFamily": "Segoe UI, Arial, sans-serif", "themeVariables": {"fontFamily": "Segoe UI, Arial, sans-serif", "fontSize": "16px", "lineColor": "#44546a", "edgeLabelBackground": "#ffffff"}, "class": {"useMaxWidth": false}}}%%
+%%{init: {"layout": "elk", "theme": "base", "fontFamily": "Segoe UI, Arial, sans-serif", "themeVariables": {"fontFamily": "Segoe UI, Arial, sans-serif", "fontSize": "16px", "lineColor": "#44546a", "edgeLabelBackground": "#ffffff", "noteBkgColor": "#ffffff", "noteBorderColor": "#8c8c8c"}, "class": {"useMaxWidth": false}}}%%
 classDiagram
     direction LR
-    class Math["Images and math"] {
+    class ImplicitSurface {
         <<utilities>>
-        Image, Vec2, Vec3
-        Matrix4x4, FFT
+        +addControlPoint(...)
+        +voxelise(...)
+        +extractIsoSurface(threshold)
     }
-    class Logging {
+    class FFT~T~ {
         <<utilities>>
-        Logger
-        LoggerStreamBuffer
+        +computeFFT(image)$ FFT
+        +getInverseFFT() Image
     }
-    class Helpers {
+    class StereoHelper {
         <<utilities>>
-        ImplicitSurface
-        CoordinateSystemMesh
-        StereoHelper
-        PythonSingleton
+        +getLeftEyeProjectionMatrix()
+        +swapEye()
+    }
+    class CoordinateSystemMesh {
+        <<utilities>>
+        +setLength(length)
+        +display(shader)
+    }
+    class Logger {
+        <<utilities>>
+        +logNow(message)
+        +logWarning(message)
+        +logError(message)
+    }
+    class PythonSingleton {
+        <<utilities, singleton>>
+        +getInstance()$
+        +hasSpekpy() bool
+        +hasXpecgen() bool
+    }
+    class Image~T~ {
+        <<utilities>>
+        #m_width, m_height
+        #m_number_of_slices
+        +load(file)
+        +save(file)
+        +getPixel(i, j, k) T
+    }
+    class Matrix4x4~T~ {
+        <<utilities>>
+        +getInverse() Matrix4x4
+        +getTranspose() Matrix4x4
+    }
+    class Vec3["Vec2#lt;T#gt;, Vec3#lt;T#gt;"] {
+        <<utilities>>
+        +length()
+        +dotProduct(vector)
+        +normalise()
+    }
+    class LoggerStreamBuffer {
+        <<utilities>>
+        +setTargets(file, console)
+    }
+    class PolygonMesh {
+        <<scene>>
+        +display()
+    }
+    class LineMesh~T~ {
+        <<scene>>
+        +create(...)
     }
     class std_exception["std::exception"] {
-        <<standard>>
+        <<standard library>>
+        +what()
     }
     class Exception {
         <<exception>>
+        #m_error_message
+        +what()
     }
     class Specific["Specific exceptions"] {
         <<10 subclasses>>
-        FBOException
-        OpenGLException
+        FBOException, OpenGLException
         FileDoesNotExistException
         InvalidImageSizeException
         InvalidInternalFormalException
-        NoBeamException
-        NoDetectorException
+        NoBeamException, NoDetectorException
         NotImplementedException
-        OutOfBoundsException
-        OutOfMemoryException
+        OutOfBoundsException, OutOfMemoryException
     }
 
+    ImplicitSurface *-- PolygonMesh : surface
+    ImplicitSurface *-- Image : volume
+    FFT *-- Image : two parts
+    Image *-- Vec3 : spacing
+    StereoHelper *-- Matrix4x4 : projections
+    Matrix4x4 ..> Vec3 : multiplies
+    CoordinateSystemMesh *-- LineMesh : axes
+    Logger *-- LoggerStreamBuffer : output
     std_exception <|-- Exception
     Exception <|-- Specific
+    note "<b>Colors of the blocks</b><br/><span style='border:1px solid #c2557f'><span style='color:#fbe4ef'>███</span></span>&nbsp; <b>Outside the core library</b><br/><span style='border:1px solid #c9a227'><span style='color:#fff2cc'>███</span></span>&nbsp; <b>Scene and geometry</b><br/><span style='border:1px solid #3d9a9a'><span style='color:#dcf0f0'>███</span></span>&nbsp; <b>Utilities</b><br/><span style='border:1px solid #8c8c8c'><span style='color:#f2f2f2'>███</span></span>&nbsp; <b>Exceptions</b><br/><span style='border:1px dashed #8c8c8c'><span style='color:#ffffff'>███</span></span>&nbsp; <b>Detailed in another diagram</b><br/><br/><b>Arrows</b><br/>• hollow triangle: derives from<br/>• filled diamond: owns<br/>• dashed arrow: uses"
+    style ImplicitSurface fill:#dcf0f0,stroke:#3d9a9a
+    style FFT fill:#dcf0f0,stroke:#3d9a9a
+    style StereoHelper fill:#dcf0f0,stroke:#3d9a9a
+    style CoordinateSystemMesh fill:#dcf0f0,stroke:#3d9a9a
+    style Logger fill:#dcf0f0,stroke:#3d9a9a
+    style PythonSingleton fill:#dcf0f0,stroke:#3d9a9a
+    style Image fill:#dcf0f0,stroke:#3d9a9a,stroke-width:2px
+    style Matrix4x4 fill:#dcf0f0,stroke:#3d9a9a
+    style Vec3 fill:#dcf0f0,stroke:#3d9a9a
+    style LoggerStreamBuffer fill:#dcf0f0,stroke:#3d9a9a
+    style PolygonMesh fill:#fff2cc,stroke:#c9a227,stroke-dasharray:6 4
+    style LineMesh fill:#fff2cc,stroke:#c9a227,stroke-dasharray:6 4
+    style std_exception fill:#fbe4ef,stroke:#c2557f
+    style Exception fill:#f2f2f2,stroke:#8c8c8c
+    style Specific fill:#f2f2f2,stroke:#8c8c8c

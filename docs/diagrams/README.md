@@ -19,10 +19,10 @@ The images are regenerated and reviewed whenever a release is about to come out,
 | Overview of the classes (the top of the UML set) | [uml/architecture_overview.mmd](uml/architecture_overview.mmd) | [uml/architecture_overview.png](uml/architecture_overview.png) | The five parts of the core library as blocks, SimpleGVXR, and an application that uses them |
 | Simulation | [uml/simulation_module.mmd](uml/simulation_module.mmd) | [uml/simulation_module.png](uml/simulation_module.png) | `XRayRenderer` and what it reads and owns, `XRayDetector`, `XRayBeam`, and their data |
 | Scene and geometry | [uml/scene_module.mmd](uml/scene_module.mmd) | [uml/scene_module.png](uml/scene_module.png) | The scene graph, the classes that load it from files, `PolygonMesh`, and its shapes |
-| Anatomical meshes | [uml/anatomical_meshes.mmd](uml/anatomical_meshes.mmd) | [uml/anatomical_meshes.png](uml/anatomical_meshes.png) | The classes of the anatomical meshes, all derived from `PolygonMesh` |
+| Anatomical meshes | [uml/anatomical_meshes.mmd](uml/anatomical_meshes.mmd) | [uml/anatomical_meshes.png](uml/anatomical_meshes.png) | The classes of the anatomical meshes, all derived from `PolygonMesh`, with the bones apart from the soft tissue |
 | Materials | [uml/materials_module.mmd](uml/materials_module.mmd) | [uml/materials_module.png](uml/materials_module.png) | How the attenuation of a mesh is described: cross sections, mixtures, elements, and tissues |
 | OpenGL layer | [uml/opengl_module.mmd](uml/opengl_module.mmd) | [uml/opengl_module.png](uml/opengl_module.png) | The context, the register of the OpenGL objects, shaders, vertex buffers, framebuffers, and the drawing helpers |
-| Utilities and exceptions | [uml/utilities_and_exceptions.mmd](uml/utilities_and_exceptions.mmd) | [uml/utilities_and_exceptions.png](uml/utilities_and_exceptions.png) | The classes without relations among them, by group, and the exceptions |
+| Utilities and exceptions | [uml/utilities_and_exceptions.mmd](uml/utilities_and_exceptions.mmd) | [uml/utilities_and_exceptions.png](uml/utilities_and_exceptions.png) | The images, the vectors and matrices, the logger, and the helpers, with what each one owns, and the exceptions |
 | The jobs of the continuous integration | [ci/jobs.mmd](ci/jobs.mmd) | [ci/jobs.png](ci/jobs.png) | At a glance, what the workflows `ci.yml` and `diagrams.yml` run: the two builds with their tests, the consumer test on Linux and Windows, and the check of the diagrams ([details](#the-continuous-integration)) |
 | The release flow | [releasing/release_flow.mmd](releasing/release_flow.mmd) | [releasing/release_flow.png](releasing/release_flow.png) | The four steps of a release and who does them, from the documents to the GitHub release ([details](#the-release-flow)) |
 | Timeline | [chronology/gvxr_timeline.mmd](chronology/gvxr_timeline.mmd) | [chronology/gvxr_timeline.png](chronology/gvxr_timeline.png) | The development of this repository by periods ([details](#the-chronograms)) |
@@ -35,9 +35,50 @@ The diagrams of a process (the computation of an image, the data from the scene 
 integration, and the release flow) are read at a glance: one reading
 direction, boxes of one or two short lines, one color for each kind of step, a group only where its title says something,
 and no boxes of notes. What a reader needs beyond that is in the text, here or in the document that the diagram belongs to.
-The class diagrams keep UML notation in one style. A block of a module is detailed in one diagram only; where another
-diagram refers to it, it appears as an empty block with the name of its module. Members are selected: each block shows
-what the relations of its diagram need, not the whole class.
+The class diagrams keep UML notation in one style. A class is detailed in one diagram only; where another diagram refers
+to it, it has a dashed border, the name of its module, and one to three members. Members are selected: each block shows
+what explains its diagram, not the whole class, with the names of the code (`+` public, `#` protected, `-` private,
+underlined for static, italics for pure virtual).
+
+### The colors of the class diagrams
+
+The stereotype of a block names its module, and its color says what kind of class it is, the same in every diagram:
+
+| Color | Fill | Border | Kind of class |
+|---|---|---|---|
+| Blue | `#dbe9f6` | `#4a7ab0` | Simulation: `XRayRenderer`, `XRayDetector`, `XRayBeam`, `Scintillator`, `Sinogram` |
+| Yellow | `#fff2cc` | `#c9a227` | Scene and geometry: the nodes, the classes that load a scene, `PolygonMesh`, the shapes, the anatomical meshes |
+| Sand | `#efe6d8` | `#9c7f4f` | Bone: `BoneMesh`, the only anatomical mesh whose `isSoftTissue()` returns false |
+| Green | `#e2f0d9` | `#5e9c3a` | Materials: `PhotonCrossSection`, `Mixture`, `AtomicElement`, `TissueMaterial` |
+| Purple | `#ece4f7` | `#8a6cc0` | Registries and tables, each with one instance: `ResourceManager`, `ElementSet`, `MaterialSet` |
+| Orange | `#fbe5d6` | `#d07a3a` | OpenGL layer: the context, and the classes that hold objects of the GPU or draw with them |
+| Teal | `#dcf0f0` | `#3d9a9a` | Utilities: the images, the vectors and matrices, the logger, the helpers |
+| Grey | `#f2f2f2` | `#8c8c8c` | Plain data (`SpectrumRecord`, `AttenuationCoefficient`, `Material`) and the exceptions |
+| Pink | `#fbe4ef` | `#c2557f` | Outside the core library: an application, SimpleGVXR, `std::exception` |
+
+A dashed border marks a class that another diagram details, and a border of 2 px the central class of a diagram. The blocks
+of the overview are modules and not classes, so they have the color of their module and no dashed border.
+
+Each class has a line `style <Class> fill:...,stroke:...` (with `stroke-width:2px` or `stroke-dasharray:6 4`), because
+Mermaid 11.17 ignores `classDef` in a class diagram.
+
+### The legend of the class diagrams
+
+Every class diagram has a legend: a `note` with two lists, "Colors of the blocks" and "Arrows", which has the colors, the
+dashed border, and the arrows that the diagram uses, and no others. It is white with a grey border (`noteBkgColor` and
+`noteBorderColor` in the `init` line). A color is a swatch of three full-block characters whose text color is the fill,
+inside a `span` with the border, because Mermaid removes the backgrounds of a note.
+
+| Arrow | In Mermaid | In the code |
+|---|---|---|
+| Hollow triangle: derives from | `<\|--` | A public base class |
+| Filled diamond: owns | `*--` | A member by value or in a smart pointer, a container of them, or objects that the class creates and deletes |
+| Hollow diamond: holds, does not own | `o--` | A container of pointers to objects that others own |
+| Plain arrow: refers to | `-->` | A pointer to an object that another owns |
+| Dashed arrow: uses | `..>` | Calls to it, without a member |
+
+An arrow can be written from either end (`A *-- B` or `B --* A`): the class on the left is placed first, so turning one
+around shortens a long chain, as in `uml/materials_module`.
 
 ## The Class Diagrams
 
