@@ -2,54 +2,70 @@
 %% All rights reserved. BSD 3-Clause License (see LICENSE).
 %% @author     Eric Martínez Gamero
 %% Module: materials (the block "Materials" of architecture_overview): how X-rays are attenuated.
+%% PolygonMesh, with a dashed border, is detailed in scene_module.
 
-%%{init: {"layout": "elk", "theme": "base", "fontFamily": "Segoe UI, Arial, sans-serif", "themeVariables": {"fontFamily": "Segoe UI, Arial, sans-serif", "fontSize": "16px", "lineColor": "#44546a", "edgeLabelBackground": "#ffffff"}, "class": {"useMaxWidth": false}}}%%
+%%{init: {"layout": "elk", "theme": "base", "fontFamily": "Segoe UI, Arial, sans-serif", "themeVariables": {"fontFamily": "Segoe UI, Arial, sans-serif", "fontSize": "16px", "lineColor": "#44546a", "edgeLabelBackground": "#ffffff", "noteBkgColor": "#ffffff", "noteBorderColor": "#8c8c8c"}, "class": {"useMaxWidth": false}}}%%
 classDiagram
     direction LR
     class PolygonMesh {
         <<scene>>
+        +setMixture(mixture)
+        +setElement(Z)
+        +setHU(HU)
     }
     class PhotonCrossSection {
         <<materials>>
-        element, mixture, HU, or mu
-        density
+        -m_HU
+        -m_Z_number
+        -m_density
         +getLinearAttenuationCoefficient(energy)
         +getMassAttenuationCoefficient(energy)
     }
     class Mixture {
         <<materials>>
-        weight of each element
-        density
+        -m_p_mass_weight_set
+        -m_density
         +setMixture(weights)
         +setDensity(density)
     }
     class ElementSet {
         <<materials, singleton>>
-        +getInstance()
-        +getElement(element)
-        +getDensity(element)
+        +getInstance()$
+        +getElement(Z) AtomicElement
+        +getDensity(Z)
     }
     class AtomicElement {
         <<materials>>
-        symbol, Z, molar mass
-        attenuation table
+        #m_symbol
+        #m_atomic_number
+        #m_molar_mass
+        +getMassAttenuationTotal(energy)
     }
     class MaterialSet {
         <<materials, singleton>>
-        +getInstance()
-        +getMaterial(hounsfieldValue)
+        +getInstance()$
+        +getMaterial(HU) TissueMaterial
     }
     class TissueMaterial {
         <<materials>>
-        range of HU
-        +getMinHUValue()
-        +getMaxHUValue()
+        -m_min_HU_value
+        -m_max_HU_value
+        +getMu(HU, energy)
     }
 
     PolygonMesh *-- PhotonCrossSection : attenuates as
     PhotonCrossSection *-- Mixture : may be
-    PhotonCrossSection ..> ElementSet : looks up
+    PhotonCrossSection ..> ElementSet : by element
+    MaterialSet <.. PhotonCrossSection : by HU
     Mixture ..> ElementSet : looks up
-    ElementSet *-- AtomicElement : elements
-    MaterialSet *-- TissueMaterial : by range
+    AtomicElement --* ElementSet : elements
+    MaterialSet *-- TissueMaterial : by range of HU
     TissueMaterial *-- Mixture : made of
+    note "<b>Colors of the blocks</b><br/><span style='border:1px solid #c9a227'><span style='color:#fff2cc'>███</span></span>&nbsp; <b>Scene and geometry</b><br/><span style='border:1px solid #5e9c3a'><span style='color:#e2f0d9'>███</span></span>&nbsp; <b>Materials</b> (attenuation)<br/><span style='border:1px solid #8a6cc0'><span style='color:#ece4f7'>███</span></span>&nbsp; <b>Registries and tables</b> (singletons)<br/><span style='border:1px dashed #8c8c8c'><span style='color:#ffffff'>███</span></span>&nbsp; <b>Detailed in another diagram</b><br/><br/><b>Arrows</b><br/>• filled diamond: owns<br/>• dashed arrow: uses"
+    style PolygonMesh fill:#fff2cc,stroke:#c9a227,stroke-dasharray:6 4
+    style PhotonCrossSection fill:#e2f0d9,stroke:#5e9c3a,stroke-width:2px
+    style Mixture fill:#e2f0d9,stroke:#5e9c3a
+    style ElementSet fill:#ece4f7,stroke:#8a6cc0
+    style AtomicElement fill:#e2f0d9,stroke:#5e9c3a
+    style MaterialSet fill:#ece4f7,stroke:#8a6cc0
+    style TissueMaterial fill:#e2f0d9,stroke:#5e9c3a

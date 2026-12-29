@@ -2,12 +2,15 @@
 %% All rights reserved. BSD 3-Clause License (see LICENSE).
 %% @author     Eric Martínez Gamero
 %% Module: OpenGL layer (the block "OpenGL layer" of architecture_overview).
+%% ResourceManager keeps pointers to the objects, which add themselves to it, and frees what they hold on the GPU while the
+%% context is current; it does not delete them. Character is a private class of TextRenderer.
 
-%%{init: {"layout": "elk", "theme": "base", "fontFamily": "Segoe UI, Arial, sans-serif", "themeVariables": {"fontFamily": "Segoe UI, Arial, sans-serif", "fontSize": "16px", "lineColor": "#44546a", "edgeLabelBackground": "#ffffff"}, "class": {"useMaxWidth": false}}}%%
+%%{init: {"layout": "elk", "theme": "base", "fontFamily": "Segoe UI, Arial, sans-serif", "themeVariables": {"fontFamily": "Segoe UI, Arial, sans-serif", "fontSize": "16px", "lineColor": "#44546a", "edgeLabelBackground": "#ffffff", "noteBkgColor": "#ffffff", "noteBorderColor": "#8c8c8c"}, "class": {"useMaxWidth": false}}}%%
 classDiagram
     direction TB
     class Context {
         <<opengl>>
+        +create(renderer, major, minor)
         +adoptCurrentContext() bool
         +isExternal() bool
         +isReady() bool
@@ -16,35 +19,48 @@ classDiagram
     class ResourceManager {
         <<opengl, singleton>>
         +getInstance()$
+        +getGraphicsContext() Context
         +releaseResources()
     }
     class Shader {
         <<opengl>>
         +loadSource(vertex, fragment)
         +enable()
-        +disable()
+        +disable()$
     }
     class FramebufferObject {
         <<opengl>>
+        +AttachTexture(...)
+        +Bind()
+        +Disable()$
     }
     class VBO {
         <<opengl, abstract>>
-        +display()
+        +setVertexData(...)*
+        +setIndexData(...)*
+        +display()*
     }
     class OpenGL2VBO {
         <<opengl>>
+        +display()
     }
     class OpenGL3VBO {
         <<opengl>>
+        #m_vao_id
+        +display()
     }
     class TextRenderer {
         <<opengl>>
+        +renderText(text, x, y, ...)
     }
     class Character {
         <<opengl>>
+        +m_texture_id
     }
     class DepthMap {
         <<opengl>>
+        +render(meshes, matrix)
+        +getMapTexture()
     }
 
     ResourceManager --> Context : current one
@@ -58,3 +74,14 @@ classDiagram
     TextRenderer *-- VBO : quad
     TextRenderer *-- Character : glyphs
     DepthMap *-- Shader : draws with
+    note "<b>Colors of the blocks</b><br/><span style='border:1px solid #8a6cc0'><span style='color:#ece4f7'>███</span></span>&nbsp; <b>Registries and tables</b> (singletons)<br/><span style='border:1px solid #d07a3a'><span style='color:#fbe5d6'>███</span></span>&nbsp; <b>OpenGL layer</b><br/><br/><b>Arrows</b><br/>• hollow triangle: derives from<br/>• filled diamond: owns<br/>• hollow diamond: holds, does not own<br/>• plain arrow: refers to"
+    style Context fill:#fbe5d6,stroke:#d07a3a
+    style ResourceManager fill:#ece4f7,stroke:#8a6cc0,stroke-width:2px
+    style Shader fill:#fbe5d6,stroke:#d07a3a
+    style FramebufferObject fill:#fbe5d6,stroke:#d07a3a
+    style VBO fill:#fbe5d6,stroke:#d07a3a
+    style OpenGL2VBO fill:#fbe5d6,stroke:#d07a3a
+    style OpenGL3VBO fill:#fbe5d6,stroke:#d07a3a
+    style TextRenderer fill:#fbe5d6,stroke:#d07a3a
+    style Character fill:#fbe5d6,stroke:#d07a3a
+    style DepthMap fill:#fbe5d6,stroke:#d07a3a

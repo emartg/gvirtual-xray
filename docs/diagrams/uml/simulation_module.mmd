@@ -2,17 +2,20 @@
 %% All rights reserved. BSD 3-Clause License (see LICENSE).
 %% @author     Eric Martínez Gamero
 %% Module: simulation (the block "Simulation" of architecture_overview).
-%% The other modules show only the classes that this one uses.
+%% The classes with a dashed border are detailed in another diagram: SceneGraphNode in scene_module, Shader and
+%% FramebufferObject in opengl_module, and Image in utilities_and_exceptions. The surfaces belong to the application, but
+%% for the nodes that the renderer makes when it is given a PolygonMesh. The table of mu of water is a static member.
 
-%%{init: {"layout": "elk", "theme": "base", "fontFamily": "Segoe UI, Arial, sans-serif", "themeVariables": {"fontFamily": "Segoe UI, Arial, sans-serif", "fontSize": "16px", "lineColor": "#44546a", "edgeLabelBackground": "#ffffff"}, "class": {"useMaxWidth": false}}}%%
+%%{init: {"layout": "elk", "theme": "base", "fontFamily": "Segoe UI, Arial, sans-serif", "themeVariables": {"fontFamily": "Segoe UI, Arial, sans-serif", "fontSize": "16px", "lineColor": "#44546a", "edgeLabelBackground": "#ffffff", "noteBkgColor": "#ffffff", "noteBorderColor": "#8c8c8c"}, "class": {"useMaxWidth": false}}}%%
 classDiagram
     direction TB
     class XRayRenderer {
         <<simulation>>
         +initialise(mode, precision, detector, beam)
         +addInnerSurface(node)
+        +addOuterSurface(node)
         +computeImage(matrix)
-        +getEnergyFluence()
+        +getEnergyFluence() Image
         +release()
     }
     class XRayDetector {
@@ -24,48 +27,68 @@ classDiagram
     }
     class XRayBeam {
         <<simulation>>
-        +addChannel(photons, energy)
+        +addChannel(photons, energy) bool
         +initialise(energy)
         +initialise(file, unit)
         +clear()
     }
     class SpectrumRecord {
         <<simulation>>
-        photons
-        energy
+        #m_photon_number
+        #m_energy
     }
     class Scintillator {
         <<simulation>>
-        energy response
+        #m_material
+        #m_thickness
+        #m_p_energy_response
     }
     class AttenuationCoefficient {
         <<simulation>>
-        energy
-        mu
+        #m_energy
+        #m_mu
     }
     class Sinogram~T~ {
         <<simulation>>
+        +filteredBackProjection(...)
     }
     class Image~T~ {
         <<utilities>>
+        +save(file)
     }
     class SceneGraphNode {
         <<scene>>
+        +getPolygonMesh()
     }
     class Shader {
         <<opengl>>
+        +enable()
     }
     class FramebufferObject {
         <<opengl>>
+        +Bind()
     }
 
     XRayRenderer --> XRayDetector : reads
     XRayRenderer --> XRayBeam : reads
-    XRayRenderer --> SceneGraphNode : surfaces, not owned
+    XRayRenderer --> SceneGraphNode : surfaces
     XRayRenderer *-- Shader : programs
-    XRayRenderer *-- FramebufferObject : owns
+    XRayRenderer *-- FramebufferObject : render targets
+    XRayRenderer *-- AttenuationCoefficient : mu of water
     XRayRenderer *-- Sinogram : sinogram
-    XRayRenderer ..> AttenuationCoefficient : mu of water
+    XRayRenderer *-- Image : images
     XRayBeam *-- SpectrumRecord : spectrum
     XRayDetector *-- Scintillator : has
     Image <|-- Sinogram
+    note "<b>Colors of the blocks</b><br/><span style='border:1px solid #4a7ab0'><span style='color:#dbe9f6'>███</span></span>&nbsp; <b>Simulation</b> (the X-ray image)<br/><span style='border:1px solid #c9a227'><span style='color:#fff2cc'>███</span></span>&nbsp; <b>Scene and geometry</b><br/><span style='border:1px solid #d07a3a'><span style='color:#fbe5d6'>███</span></span>&nbsp; <b>OpenGL layer</b><br/><span style='border:1px solid #3d9a9a'><span style='color:#dcf0f0'>███</span></span>&nbsp; <b>Utilities</b><br/><span style='border:1px solid #8c8c8c'><span style='color:#f2f2f2'>███</span></span>&nbsp; <b>Data</b> (plain values)<br/><span style='border:1px dashed #8c8c8c'><span style='color:#ffffff'>███</span></span>&nbsp; <b>Detailed in another diagram</b><br/><br/><b>Arrows</b><br/>• hollow triangle: derives from<br/>• filled diamond: owns<br/>• plain arrow: refers to"
+    style XRayRenderer fill:#dbe9f6,stroke:#4a7ab0,stroke-width:2px
+    style XRayDetector fill:#dbe9f6,stroke:#4a7ab0
+    style XRayBeam fill:#dbe9f6,stroke:#4a7ab0
+    style SpectrumRecord fill:#f2f2f2,stroke:#8c8c8c
+    style Scintillator fill:#dbe9f6,stroke:#4a7ab0
+    style AttenuationCoefficient fill:#f2f2f2,stroke:#8c8c8c
+    style Sinogram fill:#dbe9f6,stroke:#4a7ab0
+    style Image fill:#dcf0f0,stroke:#3d9a9a,stroke-dasharray:6 4
+    style SceneGraphNode fill:#fff2cc,stroke:#c9a227,stroke-dasharray:6 4
+    style Shader fill:#fbe5d6,stroke:#d07a3a,stroke-dasharray:6 4
+    style FramebufferObject fill:#fbe5d6,stroke:#d07a3a,stroke-dasharray:6 4

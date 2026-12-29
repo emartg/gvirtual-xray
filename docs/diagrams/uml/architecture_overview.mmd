@@ -1,15 +1,16 @@
 %% Copyright (c) 2026-present, Eric Martínez Gamero, Universidad Rey Juan Carlos,
 %% All rights reserved. BSD 3-Clause License (see LICENSE).
 %% @author     Eric Martínez Gamero
-%% The top of the UML set: the parts of the core library, and who uses them.
+%% The top of the UML set: the parts of the core library, and who uses them (the main relations, not every include).
 %% Detailed by simulation_module, scene_module, anatomical_meshes, materials_module, opengl_module, and
 %% utilities_and_exceptions.
 
-%%{init: {"layout": "elk", "theme": "base", "fontFamily": "Segoe UI, Arial, sans-serif", "themeVariables": {"fontFamily": "Segoe UI, Arial, sans-serif", "fontSize": "16px", "lineColor": "#44546a", "edgeLabelBackground": "#ffffff"}, "class": {"useMaxWidth": false}}}%%
+%%{init: {"layout": "elk", "theme": "base", "fontFamily": "Segoe UI, Arial, sans-serif", "themeVariables": {"fontFamily": "Segoe UI, Arial, sans-serif", "fontSize": "16px", "lineColor": "#44546a", "edgeLabelBackground": "#ffffff", "noteBkgColor": "#ffffff", "noteBorderColor": "#8c8c8c"}, "class": {"useMaxWidth": false}}}%%
 classDiagram
     direction TB
     class Application {
         <<user of the library>>
+        scene, detector, and beam
     }
     class SimpleGVXR {
         <<optional interface>>
@@ -56,3 +57,11 @@ classDiagram
     Scene ..> Materials : what a mesh is made of
     Scene ..> OpenGL : vertex buffers
     Simulation ..> Utilities : images
+    note "<b>Colors of the blocks</b><br/><span style='border:1px solid #c2557f'><span style='color:#fbe4ef'>███</span></span>&nbsp; <b>Outside the core library</b><br/><span style='border:1px solid #4a7ab0'><span style='color:#dbe9f6'>███</span></span>&nbsp; <b>Simulation</b> (the X-ray image)<br/><span style='border:1px solid #c9a227'><span style='color:#fff2cc'>███</span></span>&nbsp; <b>Scene and geometry</b><br/><span style='border:1px solid #5e9c3a'><span style='color:#e2f0d9'>███</span></span>&nbsp; <b>Materials</b> (attenuation)<br/><span style='border:1px solid #d07a3a'><span style='color:#fbe5d6'>███</span></span>&nbsp; <b>OpenGL layer</b><br/><span style='border:1px solid #3d9a9a'><span style='color:#dcf0f0'>███</span></span>&nbsp; <b>Utilities</b><br/><br/><b>Arrows</b><br/>• dashed arrow: uses"
+    style Application fill:#fbe4ef,stroke:#c2557f
+    style SimpleGVXR fill:#fbe4ef,stroke:#c2557f
+    style Simulation fill:#dbe9f6,stroke:#4a7ab0,stroke-width:2px
+    style Scene fill:#fff2cc,stroke:#c9a227
+    style Materials fill:#e2f0d9,stroke:#5e9c3a
+    style OpenGL fill:#fbe5d6,stroke:#d07a3a
+    style Utilities fill:#dcf0f0,stroke:#3d9a9a
