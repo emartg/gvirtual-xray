@@ -2781,7 +2781,8 @@ template<typename T> void Image<T>::loadRAW(const char* aFileName,
         unsigned int aHeight,
         unsigned int aNumberOfSlices,
         bool aChangeEndianessFlag,
-        const char* anElementType)
+        const char* anElementType,
+        bool aCompressionFlag)
 //------------------------------------------------------------------------
 {
     // Release memory if any
@@ -2797,7 +2798,7 @@ template<typename T> void Image<T>::loadRAW(const char* aFileName,
         throw FileDoesNotExistException(__FILE__, __FUNCTION__, __LINE__, aFileName);
     }
 
-    loadRAW(input, aWidth, aHeight, aNumberOfSlices, aChangeEndianessFlag, aFileName, anElementType);
+    loadRAW(input, aWidth, aHeight, aNumberOfSlices, aChangeEndianessFlag, aFileName, anElementType, aCompressionFlag);
 }
 
 //-----------------------------------------------------------------------
@@ -2806,10 +2807,11 @@ template<typename T> void Image<T>::loadRAW(const std::string& aFileName,
                                             unsigned int aHeight,
                                             unsigned int aNumberOfSlices,
                                             bool aChangeEndianessFlag,
-                                            const std::string& anElementType)
+                                            const std::string& anElementType,
+                                            bool aCompressionFlag)
 //-----------------------------------------------------------------------
 {
-    loadRAW(aFileName.data(), aWidth, aHeight, aNumberOfSlices, aChangeEndianessFlag, anElementType.data());
+    loadRAW(aFileName.data(), aWidth, aHeight, aNumberOfSlices, aChangeEndianessFlag, anElementType.data(), aCompressionFlag);
 }
 
 
@@ -2820,7 +2822,7 @@ template<typename T> void Image<T>::save(const std::string& aFileName,
                                      bool useDeflateCompressionIfPossible) const
 //-------------------------------------------------------------------------
 {
-    save(aFileName.data(), anInvertLUTFlag, aComment.data());
+    save(aFileName.data(), anInvertLUTFlag, aComment.data(), useDeflateCompressionIfPossible);
 }
 
 
@@ -5507,7 +5509,7 @@ template<typename T> void Image<T>::loadMetaHeader(const char* aFileName)
     std::string element_type;
     std::string raw_file_name;
     bool change_endianess(false);
-    // bool deflate_compression(false);
+    bool deflate_compression(false);
 
     std::string info_type;
     while (meta_header >> info_type)
@@ -5584,8 +5586,14 @@ template<typename T> void Image<T>::loadMetaHeader(const char* aFileName)
 
             if (compression == "True")
             {
-                // deflate_compression = true;
+                deflate_compression = true;
             }
+        }
+        else if (info_type == "CompressedDataSize")
+        {
+            // Not needed: the compressed data are read up to their own end
+            std::string compressed_data_size;
+            meta_header >> compressed_data_size;
         }
         else if (info_type == "TransformMatrix")
         {
@@ -5698,12 +5706,16 @@ template<typename T> void Image<T>::loadMetaHeader(const char* aFileName)
 
             if (raw_file_name == "LOCAL")
             {
+                // The data start after the end of this line, the last one of the header
+                std::string end_of_line;
+                std::getline(meta_header, end_of_line);
+
                 loadRAW(meta_header,
                 		dimensions[0], dimensions[1], dimensions[2],
 						change_endianess,
 						aFileName,
-						element_type.data()/*,
-						deflate_compression*/);
+						element_type.data(),
+						deflate_compression);
             }
             else
             {
@@ -5732,8 +5744,8 @@ template<typename T> void Image<T>::loadMetaHeader(const char* aFileName)
                 loadRAW(raw_file_name,
                     dimensions[0], dimensions[1], dimensions[2],
                     change_endianess,
-                    element_type/*,
-                    deflate_compression*/);
+                    element_type,
+                    deflate_compression);
             }
 
             setSpacing(spacing[0], spacing[1], spacing[2]);
@@ -5804,8 +5816,8 @@ template<typename T> void Image<T>::loadRAW(std::ifstream& anInputStream,
                                             unsigned int aNumberOfSlices,
                                             bool aChangeEndianessFlag,
                                             const char* aFileName,
-                                            const char* anElementType/*,
-                                            bool aCompressionFlag*/)
+                                            const char* anElementType,
+                                            bool aCompressionFlag)
 //-----------------------------------------------------------------------
 {
     // Release memory if needed
@@ -5830,7 +5842,7 @@ template<typename T> void Image<T>::loadRAW(std::ifstream& anInputStream,
             sizeOf(anElementType));
 
     // Allocate the memory
-    char* p_temp_buffer(new char[requested_length_in_bytes + sizeOf(anElementType)]); // + sizeOf(anElementType) in case there is an offset
+    char* p_temp_buffer(new char[requested_length_in_bytes]);
 
     // Out of memory
     if (!p_temp_buffer)
@@ -5844,7 +5856,8 @@ template<typename T> void Image<T>::loadRAW(std::ifstream& anInputStream,
     unsigned int length(int(anInputStream.tellg()) - offset_current_position);
     anInputStream.seekg (offset_current_position, std::ios::beg);
 
-    if (length < requested_length_in_bytes)
+    // The length of compressed data is checked when they are decompressed
+    if (!aCompressionFlag && length < requested_length_in_bytes)
     {
         // release the memory
         delete [] p_temp_buffer;
@@ -5867,16 +5880,43 @@ template<typename T> void Image<T>::loadRAW(std::ifstream& anInputStream,
 
 
 
-    // Skip the first byte if needed
-    int offset_in_bytes(0);
-    anInputStream.read(reinterpret_cast<char*>(p_temp_buffer), 1);
-    if (*reinterpret_cast<char*>(p_temp_buffer) != 10)
-    {
-        offset_in_bytes = 1;
-    }
-
     // Read the data
-    anInputStream.read(reinterpret_cast<char*>(p_temp_buffer) + offset_in_bytes, requested_length_in_bytes);
+    if (!aCompressionFlag)
+    {
+        anInputStream.read(p_temp_buffer, requested_length_in_bytes);
+    }
+    // Read and decompress the data
+    else
+    {
+        std::vector<char> compressed_data(length);
+        anInputStream.read(compressed_data.data(), length);
+
+        z_stream strm = {};
+        strm.next_in   = reinterpret_cast<Bytef*>(compressed_data.data());
+        strm.avail_in  = length;
+        strm.next_out  = reinterpret_cast<Bytef*>(p_temp_buffer);
+        strm.avail_out = requested_length_in_bytes;
+
+        // 15 window bits, and +32 to detect if the data are in the gzip format (.raw.gz) or in the zlib format (.mha)
+        int z_lib_return_code(inflateInit2(&strm, 15 + 32));
+        if (z_lib_return_code == Z_OK)
+        {
+            z_lib_return_code = ::inflate(&strm, Z_FINISH);
+            inflateEnd(&strm);
+        }
+
+        // The data are not compressed in spite of the header, are damaged, or do not have the size of the image
+        if (z_lib_return_code != Z_STREAM_END || strm.total_out != requested_length_in_bytes)
+        {
+            // release the memory
+            delete [] p_temp_buffer;
+
+            std::string error_message("The compressed data of \"");
+            error_message += aFileName;
+            error_message += "\" are not compressed, are damaged, or do not have the size of the image.";
+            throw Exception(__FILE__, __FUNCTION__, __LINE__, error_message);
+        }
+    }
 
     // Close the file
     anInputStream.close();
@@ -5892,33 +5932,6 @@ template<typename T> void Image<T>::loadRAW(std::ifstream& anInputStream,
             swapBytes(p_temp_buffer[i]);
         }
     }
-
-    // Decompress the data
-    /*if (aCompressionFlag)
-    {
-        // Array to store the decompressed data
-        char* p_dest(new char[requested_length_in_bytes]);
-
-        // Decompress the data
-        int z_lib_return_code = inflate(p_temp_buffer,
-                                        requested_length_in_bytes,
-                                        &p_dest);
-
-        // It does not exist
-        if (!z_lib_return_code)
-        {
-            delete [] p_dest;
-            throw Exception(__FILE__, __FUNCTION__, __LINE__, "No image data was decoded.");
-        }
-
-        // Release the compressed data
-        delete [] p_temp_buffer;
-		p_temp_buffer = 0;
-
-        // Keep the decompressed data
-        p_temp_buffer = p_dest;
-    }*/
-
 
     // Same native file format is the same as T
     if (anElementType == typeid(T).name())
@@ -6170,6 +6183,17 @@ template<typename T> void Image<T>::saveMetaHeader(const char* aFileName, bool u
         			reinterpret_cast<char*>(m_p_image),
 					m_width * m_height * m_number_of_slices * sizeof(T),
 					&compressed_data);
+
+            // The data could not be compressed
+            if (data_size <= 0)
+            {
+                delete [] compressed_data;
+
+                std::string error_message("The data of the file (");
+                error_message += aFileName;
+                error_message += ") cannot be compressed";
+                throw Exception(__FILE__, __FUNCTION__, __LINE__, error_message);
+            }
 
             meta_header.write(compressed_data, data_size);
         	delete [] compressed_data;
