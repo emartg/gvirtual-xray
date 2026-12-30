@@ -8,9 +8,15 @@ upstream gVirtualXRay that this repository is based on.
 
 ## [Unreleased]
 
+### Added
+- The test `TestPathLength` (label `opengl`): the length of the path of each ray through boxes of large triangles, turned, behind the source, across its plane or with a face in it, across the detector, and behind it, against the exact length, with a point source, a source of several points, a parallel beam, and a turned detector; and what the image is with the source inside a box, which is not supported.
+
 ### Changed
 - The chronograms in `docs/diagrams/chronology/` date the release v0.1.0: the timeline has its row, and the Gantt chart of the release work its bar.
 - The seven class diagrams in `docs/diagrams/uml/` give each block the color of its kind of class, and have a legend of the colors and the arrows. Relations that did not match the code are corrected, and `utilities_and_exceptions` shows its classes with their members and relations. `docs/diagrams/README.md` describes the style.
+
+### Fixed
+- The length of the path of the rays through the objects (the L-buffer) with a point source. gVirtualXRay 2.1.0 interpolated the position inside a triangle without perspective, so the length was wrong in large triangles that are not parallel to the detector (up to 1.4 mm in a cube of 6 cm, and 16 mm in one of 20 cm), projected the objects behind the source through it, and counted what is behind the detector, with a parallel beam too. The three versions of the shaders `l_buffer_*.vert` and `l_buffer_*.frag` now interpolate with perspective, cut away what is behind the source, and count only what is in front of the detector: against the exact path, the largest error of these cases is 0.07 mm. **The images change** where these errors were; those of a model of many small triangles barely change. A source inside a mesh is still not supported (`docs/limitations.md`). `NOTICE.md` has the measurements, and `docs/images/l_buffer/` the images before and after.
 
 ## [0.1.0] - 2026-12-03
 

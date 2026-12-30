@@ -133,6 +133,9 @@ const RATIONAL_NUMBER* energy_fluence = renderer.getEnergyFluence().getRawData()
 This is the scene of the test `TestAdoptCurrentContext` (a cube of soft tissue with a cylinder of bone, at 80 keV), which
 checks the result against the Beer-Lambert law.
 
+- **Where the objects can be.** Anywhere: only the part of an object between the source and the detector counts, and an object
+  behind either of them, or across the plane of either, needs no special care. The one exception is a point source inside a
+  mesh ([limitations.md](limitations.md#the-source-cannot-be-inside-a-mesh)).
 - **What is read at every computation.** `computeImage()` reads the source and detector positions, the up vector, the pixel
   size, the kind of beam (point or parallel), the number of source samples, the spectrum, the transformations of the nodes,
   and the materials (after `needUpdateSurfacePerMaterial()`), so changing them needs no other call. This was checked in 14

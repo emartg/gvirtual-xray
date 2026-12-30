@@ -24,6 +24,19 @@ instructions are in [build_instructions.md](build_instructions.md); the differen
 
 ## Known Issues
 
+### The source cannot be inside a mesh
+
+**Effect.** With a point source inside a mesh, the image is wrong without an error: that mesh does not attenuate, and in the
+pixels that see it, neither does any other object of the same material. The objects of other materials are right. The source
+can be anywhere outside the meshes: a mesh can be behind it, beside it, or across its plane (the plane through the source,
+parallel to the detector), and only what is between the source and the detector counts.
+
+**Cause.** The L-buffer adds the distances of the faces where a ray enters a mesh and subtracts those where it leaves it. From
+the inside, a ray leaves the mesh and never enters it, so the faces of the pixel do not match, and the filter that removes
+the artifacts drops the pixel for that material. The test `TestPathLength` keeps this behaviour.
+
+**Workaround.** Move the source out of the mesh.
+
 ### The installed CMake package files do not work
 
 **Effect.** After `cmake --install`, another project cannot use the library through `find_package(gVirtualXRay)` or
