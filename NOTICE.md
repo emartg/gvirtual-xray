@@ -90,6 +90,16 @@ a mesh is still not supported ([docs/limitations.md](docs/limitations.md#the-sou
 - The logger writes to the console as well as to its file.
 - The header of a MetaImage file is written as binary: gVirtualXRay 2.1.0 wrote it as text, so that on Windows the
   data of a `.mha` file, which follow the header in the same file, were damaged.
+- Compressed MetaImage files (`.mha`, and `.mhd` with its `.raw.gz`) can be loaded; gVirtualXRay 2.1.0 only wrote them. An
+  image whose data do not shrink, such as noise of 8 bits, is written whole, where 2.1.0 wrote a compressed `.mha` file
+  without data and without an error. A header that says that plain data are compressed is now an error; 2.1.0 ignored it
+  (one of its reference images, corrected here, had such a header).
+- A file that holds only data (the `.raw` file of a `.mhd` image, or one given to `loadRAW()`) is read from its first byte,
+  whatever its value: 2.1.0 skipped a first byte 0x0A.
+- `Image::save()` with a file name in a `std::string` compresses when it is asked to: 2.1.0 ignored the request. The save
+  functions of SimpleGVXR, such as `saveLastXRayImage()`, ask for it by default (`useCompression = true`), so **their
+  MetaImage files are now compressed**, and a `.mhd` file comes with a `.raw.gz` file instead of a `.raw` one; `false` as
+  their second argument gives the files of 2.1.0.
 - On Windows, a context is requested from GLFW and OpenGL only; GLX and EGL stay the fallbacks on the other platforms.
 
 ### SimpleGVXR and Its Demos
@@ -103,7 +113,7 @@ a mesh is still not supported ([docs/limitations.md](docs/limitations.md#the-sou
 - The tests are labelled `cpu` (no OpenGL context needed) and `opengl`.
 - New tests: `TestAdoptCurrentContext` (an application's context), `TestDetectorResize` (a renderer initialised again for
   a new number of pixels), `TestPathLength` (the length of the path of each ray, against the exact one), `TestMetaImage`
-  (the data of the saved MetaImage files), and the consumer project (`gvxr/tests/consumer`, the library used with
+  (the MetaImage files, saved and loaded, plain and compressed), and the consumer project (`gvxr/tests/consumer`, the library used with
   `add_subdirectory`).
 - A continuous integration on GitHub Actions builds and tests the library on Linux (GCC, with the OpenGL tests on a virtual
   display) and Windows (MinGW GCC, the tests that need no OpenGL context), and builds the consumer project with the system packages of Linux and of MSYS2.

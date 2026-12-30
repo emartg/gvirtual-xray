@@ -3,6 +3,8 @@
 Copyright (c) 2017, Dr Franck P. Vidal (franck.p.vidal@fpvidal.net),
 http://www.fpvidal.net/
 All rights reserved.
+Copyright (c) 2026-present, Eric Martínez Gamero, Universidad Rey Juan Carlos,
+All rights reserved.
 
 Redistribution and use in source and binary forms, with or without modification,
 are permitted provided that the following conditions are met:
@@ -51,6 +53,7 @@ THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 *   @date       30/09/2016
 *
 *   @author     Franck Vidal
+*   @author     Eric Martínez Gamero
 *
 *
 ********************************************************************************
@@ -576,12 +579,27 @@ public:
 
 	unsigned int sizeOf(const std::string& anElementType) const;
 
+    //--------------------------------------------------------------------------
+    /// Load the image from a file that holds only the data of its pixels
+    /**
+     *  @param aFileName: the name of the file to read
+     *  @param aWidth: the number of pixels along the horizontal axis
+     *  @param aHeight: the number of pixels along the vertical axis
+     *  @param aNumberOfSlices: the number of slices (default value: 1)
+     *  @param aChangeEndianessFlag: change the order of the bytes
+     *                               (default value: false)
+     *  @param anElementType: the type of the pixels in the file, as typeid(T).name()
+     *  @param aCompressionFlag: the data are compressed, in the gzip or the
+     *                           zlib format (default value: false)
+     */
+    //--------------------------------------------------------------------------
     void loadRAW(const char* aFileName,
                  unsigned int aWidth,
                  unsigned int aHeight,
                  unsigned int aNumberOfSlices = 1,
                  bool aChangeEndianessFlag = false,
-                 const char* anElementType = 0);
+                 const char* anElementType = 0,
+                 bool aCompressionFlag = false);
 
 
     void loadRAW(const std::string& aFileName,
@@ -589,7 +607,8 @@ public:
                  unsigned int aHeight,
                  unsigned int aNumberOfSlices = 1,
                  bool aChangeEndianessFlag = false,
-                 const std::string& anElementType = "");
+                 const std::string& anElementType = "",
+                 bool aCompressionFlag = false);
 
 
     void loadTIFF(const char* aFileName);
@@ -1192,8 +1211,8 @@ private:
                  unsigned int aNumberOfSlices,
                  bool aChangeEndianessFlag,
                  const char* aFileName,
-                 const char* anElementType/*,
-                 bool aCompressionFlag*/);
+                 const char* anElementType,
+                 bool aCompressionFlag);
 
 
     void saveMetaHeader(const char* aFileName, bool useDeflateCompressionIfPossible) const;

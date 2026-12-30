@@ -3,6 +3,8 @@
 Copyright (c) 2016, Dr Franck P. Vidal (franck.p.vidal@fpvidal.net),
 http://www.fpvidal.net/
 All rights reserved.
+Copyright (c) 2026-present, Eric Martínez Gamero, Universidad Rey Juan Carlos,
+All rights reserved.
 
 Redistribution and use in source and binary forms, with or without modification,
 are permitted provided that the following conditions are met:
@@ -44,6 +46,7 @@ THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 *  @date        12/02/2014
 *
 *  @author      Dr Franck P. Vidal
+*  @author      Eric Martínez Gamero
 *
 *  @section     License
 *               BSD 3-Clause License.
@@ -142,7 +145,8 @@ int gVirtualXRay::inflate(const void *src, int srcLen, char** apDst)
 int gVirtualXRay::deflate(const void *src, int srcLen, char** apDst)
 //------------------------------------------------------------------
 {
-    int dstLen(srcLen);
+    // Data that do not shrink, such as noise, become a little longer than srcLen
+    int dstLen(compressBound(srcLen));
     if (*apDst) delete [] *apDst;
     *apDst = new char[dstLen];
     memset(*apDst, '\0', dstLen * sizeof(char));
