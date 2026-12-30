@@ -23,6 +23,7 @@
 *   @date        21/02/2020
 *
 *   @author      Dr Franck P. Vidal
+*   @author      Eric Martínez Gamero
 *
 *   @section     License
 *                BSD 3-Clause License.
@@ -34,6 +35,8 @@
 *               (c) by Dr Franck P. Vidal (franck.p.vidal@fpvidal.net),
 *               http://www.fpvidal.net/, Feb 2020, 2020, version 1.0,
 *               BSD 3-Clause License
+*               (c) 2026-present, Eric Martínez Gamero, Universidad Rey Juan
+*               Carlos, all rights reserved, BSD 3-Clause License
 *
 ********************************************************************************
 */
@@ -100,29 +103,37 @@ void main(void)
     transformed_vertex.xyz /= transformed_vertex.w;
     transformed_vertex.w = 1.0;
 
-    // Get the viewing direction
-    vec3 viewing_vector;
+    // The position on the detector, relative to its centre and multiplied by gl_Position.w
+    vec3 temp_vector;
 
     // Use parallel beam
     if (g_projection_type == PARALLEL_PROJECTION)
     {
-        viewing_vector = g_ray_direction;
+        // Compute the distance between the ray and the detector
+        // (using ray tracing between a ray and a plane)
+        float distance_intersection_detector = (dot(transformed_vertex.xyz, g_detector_plane.xyz) + g_detector_plane.w) / dot(-g_ray_direction, g_detector_plane.xyz);
+
+        // Find the intersection between the ray and the detector
+        vec3 intersection_in_world_coordinates = transformed_vertex.xyz + distance_intersection_detector * g_ray_direction;
+
+        temp_vector = intersection_in_world_coordinates - g_detector_center;
+        gl_Position.w = 1.0;
     }
     // Use perspective beam
     else
     {
-        viewing_vector = normalize(transformed_vertex.xyz - g_source_position);
+        vec3 source_to_vertex   = transformed_vertex.xyz - g_source_position;
+        vec3 source_to_detector = g_detector_center - g_source_position;
+
+        // The distance of the vertex to the source along the normal of the detector, over the one of the detector.
+        // It is positive on the side of the detector, whatever the side that the normal points to. With it in w, the
+        // GPU interpolates with perspective inside the triangle, and cuts away what is behind the source
+        gl_Position.w = dot(source_to_vertex, g_detector_plane.xyz) / dot(source_to_detector, g_detector_plane.xyz);
+
+        // The intersection between the ray and the detector is source_to_vertex / w from the source. It is not
+        // divided here: the GPU does it, after the clipping
+        temp_vector = source_to_vertex - gl_Position.w * source_to_detector;
     }
-
-    // Compute the distance between the ray and the detector
-    // (using ray tracing between a ray and a plane)
-    float distance_intersection_detector = (dot(transformed_vertex.xyz, g_detector_plane.xyz) + g_detector_plane.w) / dot(-viewing_vector, g_detector_plane.xyz);
-
-    // Find the intersection between the ray and the detector
-    vec3 intersection_in_world_coordinates = transformed_vertex.xyz + distance_intersection_detector * viewing_vector;
-
-    // Compute the temporary vector
-    vec3 temp_vector = intersection_in_world_coordinates - g_detector_center;
 
     // Project the intersection on the g_detector_right_vector
     gl_Position.x = dot(g_detector_right_vector, temp_vector);
@@ -134,6 +145,8 @@ void main(void)
     gl_Position.x /= (g_detector_width_in_units_of_length)  / 2.0;
     gl_Position.y /= (g_detector_height_in_units_of_length) / 2.0;
 
-    gl_Position.z = 0.0;
-    gl_Position.w = 1.0;
+    // The depth is not used. A small positive value makes the far plane cut the triangles a little in front of the
+    // source, so that no vertex is left with w = 0 (a face in the plane of the source). The near plane would not do:
+    // it depends on the convention that the application may have set with glClipControl
+    gl_Position.z = 0.00001;
 }

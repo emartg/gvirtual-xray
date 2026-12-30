@@ -21,6 +21,7 @@
 *	@date		15/12/2013
 *
 *	@author		Dr Franck P. Vidal
+*	@author		Eric Martínez Gamero
 *
 *	@section	License
 *				BSD 3-Clause License.
@@ -32,6 +33,8 @@
 *				(c) by Dr Franck P. Vidal (franck.p.vidal@fpvidal.net),
 *				http://www.fpvidal.net/, Dec 2013, 2013, version 1.0,
 *				BSD 3-Clause License
+*				(c) 2026-present, Eric Martínez Gamero, Universidad Rey Juan
+*				Carlos, all rights reserved, BSD 3-Clause License
 *
 ********************************************************************************
 */
@@ -126,6 +129,10 @@ void main (void)
     // Get the distance between the source and the vertex
     //float distance_source_vertex = distance(transformed_vertex.xyz, g_source_position);
 	float distance_intersection_detector = (dot(transformed_vertex.xyz, g_detector_plane.xyz) + g_detector_plane.w) / dot(-viewing_vector, g_detector_plane.xyz);
+
+	// The distance is negative in front of the detector, and positive behind it.
+	// What is behind the detector is not on the path of the ray
+	distance_intersection_detector = min(distance_intersection_detector, 0.0);
 
 	//float value = dot_product_sign * distance_source_vertex * g_to_cm_scale;
 	float value = dot_product_sign * distance_intersection_detector * g_to_cm_scale;

@@ -24,8 +24,8 @@ configuration header, and `getVersionOfCoreGVXR()` of SimpleGVXR).
 
 ## The Differences
 
-The X-ray computation and the physics are those of 2.1.0. The differences are listed by area; [CHANGELOG.md](CHANGELOG.md)
-gives the details of each change.
+The physics are those of 2.1.0, and so is the X-ray computation but for the correction of the L-buffer described below. The
+differences are listed by area; [CHANGELOG.md](CHANGELOG.md) gives the details of each change.
 
 ### Build
 
@@ -49,6 +49,34 @@ gives the details of each change.
 - Vulkan is looked for only when GLFW is used, because its types come from the GLFW header.
 - Git LFS is not needed: the two large reference files of `TestSinogramFromMesh` are downloaded from the release
   `test-data-1` of this repository, and the other test data are plain files.
+
+### The Computation of the Image
+
+With a point source, the length of the path of each ray through the objects (the L-buffer) is now the exact one of the mesh, up
+to the precision of the graphics card. In 2.1.0, the position inside a triangle was interpolated without perspective, which
+gives wrong lengths in triangles that are large and not parallel to the detector; an object behind the source was projected
+through it; and what is behind the detector counted, with a parallel beam too. The images change where these errors were.
+
+The largest error of the length of the path, in mm, on a GeForce GTX 1660 SUPER (water, 80 keV, the source at 100 cm from the
+centre of the scene and at 150 cm from the detector):
+
+| Case | 2.1.0 | This repository |
+|---|---|---|
+| A cube of 6 cm turned 25 degrees (12 triangles) | 1.42 | 0.018 |
+| A cube of 20 cm turned 25 degrees (12 triangles) | 16.4 | 0.016 |
+| A cube of 10 cm, and another of the same material behind the source | 100 (the one in front disappears) | 0.016 |
+| The same cube, and a long box beside the source that crosses its plane | 129 | 0.019 |
+| A cube of 10 cm behind the detector | 100 (it counts) | 0 |
+| A cube of 10 cm across the detector | 67.6 (all of it counts) | 0.067 |
+
+A model of many small triangles barely changes: the X-ray image of the Welsh dragon (457,345 triangles) changes by at most
+0.04 grey levels of 255 with 32 bits. With 16 bits, 11 of its 204,800 pixels change by more than 1, up to 1.36: the
+rounding of that precision moves them, and its error is 3.03 before and after. The images before and after, with their
+differences and their errors:
+[simple shapes](docs/images/l_buffer/before_and_after_simple_shapes.png),
+[the Welsh dragon](docs/images/l_buffer/before_and_after_welsh_dragon.png), and
+[objects behind the source or the detector](docs/images/l_buffer/before_and_after_objects_out_of_the_beam.png). A source inside
+a mesh is still not supported ([docs/limitations.md](docs/limitations.md#the-source-cannot-be-inside-a-mesh)).
 
 ### Library
 
@@ -74,8 +102,9 @@ gives the details of each change.
 
 - The tests are labelled `cpu` (no OpenGL context needed) and `opengl`.
 - New tests: `TestAdoptCurrentContext` (an application's context), `TestDetectorResize` (a renderer initialised again for
-  a new number of pixels), `TestMetaImage` (the data of the saved MetaImage files), and the consumer project
-  (`gvxr/tests/consumer`, the library used with `add_subdirectory`).
+  a new number of pixels), `TestPathLength` (the length of the path of each ray, against the exact one), `TestMetaImage`
+  (the data of the saved MetaImage files), and the consumer project (`gvxr/tests/consumer`, the library used with
+  `add_subdirectory`).
 - A continuous integration on GitHub Actions builds and tests the library on Linux (GCC, with the OpenGL tests on a virtual
   display) and Windows (MinGW GCC, the tests that need no OpenGL context), and builds the consumer project with the system packages of Linux and of MSYS2.
 

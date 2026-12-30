@@ -61,8 +61,8 @@ tests downloads them (7.9 MB) from the release [`test-data-1`](https://github.co
 ## Status
 
 The library builds and passes its tests on Windows (MinGW-w64 GCC) and on Linux x86_64 (GCC), in the continuous integration
-and on a desktop with a graphics card. Its X-ray computation and its physics are those of upstream gVirtualXRay 2.1.0; the
-changes of this repository are listed in [NOTICE.md](NOTICE.md). MSVC, Clang, and macOS are not supported yet, and the
+and on a desktop with a graphics card. Its physics are those of upstream gVirtualXRay 2.1.0, and so is its X-ray computation
+but for a correction of the length of the paths; the changes of this repository are listed in [NOTICE.md](NOTICE.md). MSVC, Clang, and macOS are not supported yet, and the
 installed CMake package files do not work: see [docs/limitations.md](docs/limitations.md).
 
 ## Building and Testing in Short
