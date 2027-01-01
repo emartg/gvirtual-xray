@@ -23,6 +23,7 @@ upstream gVirtualXRay that this repository is based on.
 - The first byte of a file that holds only data (the `.raw` file of a `.mhd` image, or a file given to `loadRAW()`) was skipped when its value was 0x0A, so all the values of the image were wrong, without an error. The end of the header is now skipped only in `.mha` files, also when its lines end with 0x0D and 0x0A.
 - `Image::save()` with a file name in a `std::string` ignored the request to compress the data.
 - A `.mha` file saved with compression had no data, without an error, when the data did not shrink (noise of 8 bits, for example): `deflate()` had no room for a result longer than its input.
+- On a Linux system with the development packages of libdeflate and LERC, which `libtiff-dev` installs on Ubuntu, the LibTIFF that the build compiles used them, and no program linked: `undefined reference to libdeflate_...` and `lerc_...`. Both optional codecs are now off, like the others that the library does not use.
 
 ## [0.1.0] - 2026-12-03
 

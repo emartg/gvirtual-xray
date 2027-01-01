@@ -42,7 +42,8 @@ differences are listed by area; [CHANGELOG.md](CHANGELOG.md) gives the details o
 - On Windows without a gzip, the download of one is checked: the configuration stops with a message when it fails, and
   never records a gzip that does not exist.
 - LibTIFF is downloaded from a copy of its source archive in the release `third-party-1` of this repository, then from its
-  own server, with upstream's checksum.
+  own server, with upstream's checksum. It is built without the optional codecs LERC and libdeflate, as upstream does
+  with the other optional ones, so that the build does not depend on what is installed.
 - A project can choose a shared GLEW (`GLEW_USE_STATIC_LIBS` off); the static GLEW stays the default.
 - GLFW is configured whenever `USE_GLFW` is on, not only for the tests and SimpleGVXR, so that the library alone can be
   configured with it.

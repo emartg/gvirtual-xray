@@ -88,6 +88,8 @@ IF (UNIX AND NOT APPLE)
             -Djbig:BOOL=OFF
             -Dzstd:BOOL=OFF
             -Dwebp:BOOL=OFF
+            -Dlerc:BOOL=OFF
+            -Dlibdeflate:BOOL=OFF
             -DCMAKE_INSTALL_LIBDIR=${INSTALL_LIBDIR}
         #INSTALL_COMMAND ""
     )
@@ -123,6 +125,8 @@ ELSE ()
             -Djbig:BOOL=OFF
             -Dzstd:BOOL=OFF
             -Dwebp:BOOL=OFF
+            -Dlerc:BOOL=OFF
+            -Dlibdeflate:BOOL=OFF
         #INSTALL_COMMAND ""
     )
 ENDIF ()
