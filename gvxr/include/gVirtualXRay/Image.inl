@@ -5922,14 +5922,17 @@ template<typename T> void Image<T>::loadRAW(std::ifstream& anInputStream,
     anInputStream.close();
 
     // Change endianess
-    if (aChangeEndianessFlag && sizeOf(anElementType) > 1)
+    const std::size_t element_size(sizeOf(anElementType));
+    if (aChangeEndianessFlag && element_size > 1)
     {
 #ifdef NDEBUG
         #pragma omp parallel for
 #endif
-        for (int i = 0; i < int(m_width * m_height * m_number_of_slices); ++i)
+        for (int i = 0; i < int(number_of_voxels); ++i)
         {
-            swapBytes(p_temp_buffer[i]);
+            // The buffer holds bytes: turn those of one value around
+            char* p_value(p_temp_buffer + i * element_size);
+            std::reverse(p_value, p_value + element_size);
         }
     }
 
@@ -5939,7 +5942,7 @@ template<typename T> void Image<T>::loadRAW(std::ifstream& anInputStream,
         // Reassign the pointer
         m_p_image = reinterpret_cast<T*>(p_temp_buffer);
     }
-    // Conversion is needed
+    // Conversion is needed: std::copy_n converts each value to T
     else
     {
         // Allocate the memory
@@ -5958,56 +5961,56 @@ template<typename T> void Image<T>::loadRAW(std::ifstream& anInputStream,
         if (std::string(anElementType) == typeid(double).name())
         {
             double* p_temp = reinterpret_cast<double*> (p_temp_buffer);
-            std::copy_n(p_temp, number_of_voxels, reinterpret_cast<double*>(m_p_image));
+            std::copy_n(p_temp, number_of_voxels, m_p_image);
         }
 
         // Float
         else if (std::string(anElementType) == typeid(float).name())
         {
             float* p_temp = reinterpret_cast<float*> (p_temp_buffer);
-            std::copy_n(p_temp, number_of_voxels, reinterpret_cast<float*>(m_p_image));
+            std::copy_n(p_temp, number_of_voxels, m_p_image);
         }
 
         // char
         else if (std::string(anElementType) == typeid(char).name())
         {
             char* p_temp = reinterpret_cast<char*> (p_temp_buffer);
-            std::copy_n(p_temp, number_of_voxels, reinterpret_cast<char*>(m_p_image));
+            std::copy_n(p_temp, number_of_voxels, m_p_image);
         }
 
         // unsigned char
         else if (std::string(anElementType) == typeid(unsigned char).name())
         {
             unsigned char* p_temp = reinterpret_cast<unsigned char*> (p_temp_buffer);
-            std::copy_n(p_temp, number_of_voxels, reinterpret_cast<unsigned char*>(m_p_image));
+            std::copy_n(p_temp, number_of_voxels, m_p_image);
         }
 
         // short
         else if (std::string(anElementType) == typeid(short).name())
         {
             short* p_temp = reinterpret_cast<short*> (p_temp_buffer);
-            std::copy_n(p_temp, number_of_voxels, reinterpret_cast<short*>(m_p_image));
+            std::copy_n(p_temp, number_of_voxels, m_p_image);
         }
 
         // unsigned short
         else if (std::string(anElementType) == typeid(unsigned short).name())
         {
             unsigned short* p_temp = reinterpret_cast<unsigned short*> (p_temp_buffer);
-            std::copy_n(p_temp, number_of_voxels, reinterpret_cast<unsigned short*>(m_p_image));
+            std::copy_n(p_temp, number_of_voxels, m_p_image);
         }
 
         // int
         else if (std::string(anElementType) == typeid(int).name())
         {
             int* p_temp = reinterpret_cast<int*> (p_temp_buffer);
-            std::copy_n(p_temp, number_of_voxels, reinterpret_cast<int*>(m_p_image));
+            std::copy_n(p_temp, number_of_voxels, m_p_image);
         }
 
         // unsigned int
         else if (std::string(anElementType) == typeid(unsigned int).name())
         {
             unsigned int* p_temp = reinterpret_cast<unsigned int*> (p_temp_buffer);
-            std::copy_n(p_temp, number_of_voxels, reinterpret_cast<unsigned int*>(m_p_image));
+            std::copy_n(p_temp, number_of_voxels, m_p_image);
         }
 
         else

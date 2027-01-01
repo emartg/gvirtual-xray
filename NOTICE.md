@@ -97,6 +97,9 @@ a mesh is still not supported ([docs/limitations.md](docs/limitations.md#the-sou
   (one of its reference images, corrected here, had such a header).
 - A file that holds only data (the `.raw` file of a `.mhd` image, or one given to `loadRAW()`) is read from its first byte,
   whatever its value: 2.1.0 skipped a first byte 0x0A.
+- A MetaImage file whose pixels are not of the type of the image (a file of `short` loaded in an `Image<float>`, for example)
+  is converted value by value, and one with the most significant byte first is read in the right order. 2.1.0 gave wrong
+  values in both cases, without an error, and wrote out of the memory of the image when the type of the file was larger.
 - `Image::save()` with a file name in a `std::string` compresses when it is asked to: 2.1.0 ignored the request. The save
   functions of SimpleGVXR, such as `saveLastXRayImage()`, ask for it by default (`useCompression = true`), so **their
   MetaImage files are now compressed**, and a `.mhd` file comes with a `.raw.gz` file instead of a `.raw` one; `false` as

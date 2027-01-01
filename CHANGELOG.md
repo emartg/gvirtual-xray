@@ -24,6 +24,8 @@ upstream gVirtualXRay that this repository is based on.
 - `Image::save()` with a file name in a `std::string` ignored the request to compress the data.
 - A `.mha` file saved with compression had no data, without an error, when the data did not shrink (noise of 8 bits, for example): `deflate()` had no room for a result longer than its input.
 - On a Linux system with the development packages of libdeflate and LERC, which `libtiff-dev` installs on Ubuntu, the LibTIFF that the build compiles used them, and no program linked: `undefined reference to libdeflate_...` and `lerc_...`. Both optional codecs are now off, like the others that the library does not use.
+- A MetaImage file whose pixels are of another type than the image was copied without conversion: the values were wrong, without an error, and a larger type (a file of `double` loaded in an `Image<float>`) was written out of the memory of the image. Each value is now converted.
+- A MetaImage file with the most significant byte first (`ElementByteOrderMSB = True` or `BinaryDataByteOrderMSB = True`), and `loadRAW()` when it is asked to change the order of the bytes, gave wrong values: the bytes were not turned around.
 
 ## [0.1.0] - 2026-12-03
 
