@@ -107,9 +107,10 @@ external, so releasing it destroys no window, display, or context ([integration.
   they cost about 20 ms.
 - `computeImage()` takes 3.3 ms, and reading the image back 0.15 ms (Debug: medians of 9 ms and 0.5 ms).
 - A material of the diagram is a group of meshes that attenuate in the same way. The groups are made again only when
-  something changed. In the L-buffer, each fragment adds or subtracts its distance to the plane of the detector, in cm, so
-  that the sum is the length of the path through the group. By default, a shader then removes the artifacts of the
-  L-buffer.
+  something changed. In the L-buffer, each fragment adds or subtracts its distance to the detector along the ray, in cm, so
+  that the sum is the length of the path through the group. With a point source, the GPU cuts away what is behind the
+  source before it makes the fragments; the distance of a fragment behind the detector counts as 0. So only what is between
+  the source and the detector adds to the path. By default, a shader then removes the artifacts of the L-buffer.
 - With an outer surface, its path length is the one that is left after the inner ones, and it is added with its own
   material. With Poisson noise turned on in the beam, noise is added to the energy fluence.
 - Read at every `computeImage()`, so that changing them needs no `initialise()` (the images are identical to those of a new
@@ -203,7 +204,7 @@ The environment variable `DIAGRAMS_PUPPETEER_CONFIG` names a Puppeteer configura
 python docs/diagrams/diagrams.py check
 ```
 
-stops with an error when a `.png` has no `.mmd` (a source was deleted or renamed), when a `.mmd` has no `.png` (the image was not rendered), when an image is not a PNG file, when a source is empty, or when a file is ignored by git (a rule of `.gitignore` matches its path, so `git add` would skip it; the check needs `git` for this part). It needs only Python and runs in the workflow `diagrams.yml` on every pull request and push to `main`, in a few seconds. It does not check that an image is up to date with its source: that is what rendering and reviewing before a release is for.
+stops with an error when a `.png` has no `.mmd` (a source was deleted or renamed), when a `.mmd` has no `.png` (the image was not rendered), when an image is not a PNG file, when a source is empty, or when a file is ignored by git (a rule of `.gitignore` matches its path, so `git add` would skip it). When git is missing or fails, for example outside a repository, the check prints a warning with the reason, because that last part was not checked. It needs only Python and runs in the workflow `diagrams.yml` on every pull request and push to `main`, in a few seconds. It does not check that an image is up to date with its source: that is what rendering and reviewing before a release is for.
 
 ## Adding a diagram
 

@@ -77,7 +77,7 @@ differences and their errors:
 [simple shapes](docs/images/l_buffer/before_and_after_simple_shapes.png),
 [the Welsh dragon](docs/images/l_buffer/before_and_after_welsh_dragon.png), and
 [objects behind the source or the detector](docs/images/l_buffer/before_and_after_objects_out_of_the_beam.png). A source inside
-a mesh is still not supported ([docs/limitations.md](docs/limitations.md#the-source-cannot-be-inside-a-mesh)).
+the material of a mesh is still not supported ([docs/limitations.md](docs/limitations.md#the-source-cannot-be-inside-a-mesh)).
 
 ### Library
 
