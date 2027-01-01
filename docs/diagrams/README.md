@@ -28,6 +28,7 @@ The images are regenerated and reviewed whenever a release is about to come out,
 | Timeline | [chronology/gvxr_timeline.mmd](chronology/gvxr_timeline.mmd) | [chronology/gvxr_timeline.png](chronology/gvxr_timeline.png) | The development of this repository by periods ([details](#the-chronograms)) |
 | From the import to the use from an application | [chronology/gvxr_gantt_integration.mmd](chronology/gvxr_gantt_integration.mmd) | [chronology/gvxr_gantt_integration.png](chronology/gvxr_gantt_integration.png) | The work from 14 September to 28 October 2026, by topic |
 | Towards the first release | [chronology/gvxr_gantt_release.mmd](chronology/gvxr_gantt_release.mmd) | [chronology/gvxr_gantt_release.png](chronology/gvxr_gantt_release.png) | The work from 17 November to 3 December 2026, by topic |
+| The fixes after the first release | [chronology/gvxr_gantt_fixes.mmd](chronology/gvxr_gantt_fixes.mmd) | [chronology/gvxr_gantt_fixes.png](chronology/gvxr_gantt_fixes.png) | The work from 29 December 2026 to 1 January 2027, by topic |
 
 ## Style
 
@@ -175,10 +176,10 @@ build files then name.
 
 ### The chronograms
 
-The timeline and the two Gantt charts show what was done, from the commits of `main` since September 2026. A bar of a chart is
-a group of related commits, from the day of the first to the day of the last one, by commit date, and each commit of that
-time is in one bar. The two charts split at the weeks without commits between 28 October and 17 November, and give each topic
-the same color. The first Windows build with MinGW was made before this repository existed, so its days are an estimate,
+The timeline and the three Gantt charts show what was done, from the commits of `main` since September 2026. A bar of a chart
+is a group of related commits, from the day of the first to the day of the last one, by commit date, and each commit of that
+time is in one bar. The charts split at the weeks without commits, between 28 October and 17 November and between 3 and 29
+December, and give each topic the same color. The first Windows build with MinGW was made before this repository existed, so its days are an estimate,
 marked "est.". Nothing planned has a date. They are kept by hand: before a release, the work merged since the last update is
 added, and the release gets its bar and its row once it is made.
 
