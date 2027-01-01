@@ -26,16 +26,19 @@ instructions are in [build_instructions.md](build_instructions.md); the differen
 
 ### The source cannot be inside a mesh
 
-**Effect.** With a point source inside a mesh, the image is wrong without an error: that mesh does not attenuate, and in the
-pixels that see it, neither does any other object of the same material. The objects of other materials are right. The source
-can be anywhere outside the meshes: a mesh can be behind it, beside it, or across its plane (the plane through the source,
-parallel to the detector), and only what is between the source and the detector counts.
+**Effect.** With a point source inside the material of a mesh, the image is wrong without an error: that mesh does not
+attenuate, and in the pixels that see it, neither does any other object of the same material. The objects of other materials
+are right. The source can be anywhere outside the material: a mesh can be behind it, beside it, or across its plane (the
+plane through the source, parallel to the detector), and only what is between the source and the detector counts. The cavity
+of a closed hollow mesh is outside its material: with the source there, the image is right, if the faces of the cavity are
+turned towards it, as a hollow mesh needs anywhere. In a hollow box with walls of 5 mm around the source, the largest error of
+the length of the path was 0.002 mm on a GeForce GTX 1660 SUPER, and 0.044 mm with the source at 0.1 mm from the wall.
 
 **Cause.** The L-buffer adds the distances of the faces where a ray enters a mesh and subtracts those where it leaves it. From
 the inside, a ray leaves the mesh and never enters it, so the faces of the pixel do not match, and the filter that removes
 the artifacts drops the pixel for that material. The test `TestPathLength` keeps this behaviour.
 
-**Workaround.** Move the source out of the mesh.
+**Workaround.** Move the source out of the material of the mesh.
 
 ### The installed CMake package files do not work
 

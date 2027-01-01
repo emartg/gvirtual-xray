@@ -8,7 +8,7 @@
 Every diagram is a pair in a subfolder: <name>.mmd (the Mermaid source, the file to edit) and <name>.png (the rendered image).
 
     python docs/diagrams/diagrams.py check    every .png has its .mmd and every .mmd has its .png, and no file is ignored by git
-                                              (no tools needed except git; used by the CI)
+                                              (used by the CI; when git cannot tell, a warning says that this was not checked)
     python docs/diagrams/diagrams.py render   regenerate every .png with the pinned Mermaid command-line tool (needs Node.js)
 
 The environment variable DIAGRAMS_MMDC names an installed mmdc program to use instead of npx, and DIAGRAMS_PUPPETEER_CONFIG names
@@ -41,12 +41,20 @@ def find_files(extension):
     return found
 
 
-def is_ignored(path):
-    """True when git would ignore the file, so that it would never be committed (False when git is not available)."""
+def find_ignored(paths):
+    """The paths, relative to the diagrams folder, that a rule of .gitignore matches and that are not tracked, so that they would
+    never be committed. Returns that list and None, or None and the reason when git cannot tell."""
     git = shutil.which("git")
     if not git:
-        return False
-    return subprocess.run([git, "check-ignore", "-q", path], cwd=ROOT, capture_output=True).returncode == 0
+        return None, "git was not found"
+    # One call for every path, separated by null characters
+    result = subprocess.run([git, "check-ignore", "-z", "--stdin"], cwd=ROOT, capture_output=True,
+                            input=b"".join(os.fsencode(path) + b"\0" for path in paths))
+    # 0: some are ignored, 1: none is; anything else is a failure, for example outside a repository
+    if result.returncode not in (0, 1):
+        errors = result.stderr.decode(errors="replace").strip().splitlines()
+        return None, errors[0] if errors else "git check-ignore ended with the code %d" % result.returncode
+    return [os.fsdecode(path) for path in result.stdout.split(b"\0") if path], None
 
 
 def check():
@@ -57,11 +65,12 @@ def check():
         problems.append("%s.mmd has no %s.png" % (name, name))
     for name in sorted(images - sources):
         problems.append("%s.png has no %s.mmd" % (name, name))
-    for name in sorted(sources | images):
-        for extension in (".mmd", ".png"):
-            path = os.path.join(ROOT, name + extension)
-            if os.path.exists(path) and is_ignored(path):
-                problems.append("%s%s is ignored by git (a rule of .gitignore matches its path), so it would not be committed" % (name, extension))
+    ignored, reason = find_ignored(sorted([name + ".mmd" for name in sources] + [name + ".png" for name in images]))
+    if ignored is None:
+        print("WARNING: the files that git ignores were not checked: " + reason)
+    else:
+        for path in ignored:
+            problems.append("%s is ignored by git (a rule of .gitignore matches its path), so it would not be committed" % path)
     for name in sorted(sources & images):
         with open(os.path.join(ROOT, name + ".png"), "rb") as image:
             if image.read(len(PNG_SIGNATURE)) != PNG_SIGNATURE:
