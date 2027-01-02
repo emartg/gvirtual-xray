@@ -8,6 +8,9 @@ upstream gVirtualXRay that this repository is based on.
 
 ## [Unreleased]
 
+### Changed
+- The chronograms in `docs/diagrams/chronology/` date the release v0.1.1: the timeline has its row, and the Gantt chart of the fixes its bar.
+
 ## [0.1.1] - 2027-01-02
 
 A release of corrections, all of errors that come from gVirtualXRay 2.1.0. With a point source, the length of the path of each

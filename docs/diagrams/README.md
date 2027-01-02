@@ -28,7 +28,7 @@ The images are regenerated and reviewed whenever a release is about to come out,
 | Timeline | [chronology/gvxr_timeline.mmd](chronology/gvxr_timeline.mmd) | [chronology/gvxr_timeline.png](chronology/gvxr_timeline.png) | The development of this repository by periods ([details](#the-chronograms)) |
 | From the import to the use from an application | [chronology/gvxr_gantt_integration.mmd](chronology/gvxr_gantt_integration.mmd) | [chronology/gvxr_gantt_integration.png](chronology/gvxr_gantt_integration.png) | The work from 14 September to 28 October 2026, by topic |
 | Towards the first release | [chronology/gvxr_gantt_release.mmd](chronology/gvxr_gantt_release.mmd) | [chronology/gvxr_gantt_release.png](chronology/gvxr_gantt_release.png) | The work from 17 November to 3 December 2026, by topic |
-| The fixes after the first release | [chronology/gvxr_gantt_fixes.mmd](chronology/gvxr_gantt_fixes.mmd) | [chronology/gvxr_gantt_fixes.png](chronology/gvxr_gantt_fixes.png) | The work from 29 December 2026 to 1 January 2027, by topic |
+| The fixes after the first release | [chronology/gvxr_gantt_fixes.mmd](chronology/gvxr_gantt_fixes.mmd) | [chronology/gvxr_gantt_fixes.png](chronology/gvxr_gantt_fixes.png) | The work from 29 December 2026 to 2 January 2027, by topic |
 
 ## Style
 
