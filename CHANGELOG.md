@@ -8,13 +8,21 @@ upstream gVirtualXRay that this repository is based on.
 
 ## [Unreleased]
 
+## [0.1.1] - 2027-01-02
+
+A release of corrections, all of errors that come from gVirtualXRay 2.1.0. With a point source, the length of the path of each
+ray through the objects is now the exact one, so the X-ray images change where it was wrong; and MetaImage files are loaded
+with their own values, whether they are compressed or not, and whatever their pixel type and the order of their bytes. The
+save functions of SimpleGVXR now compress their MetaImage files unless they are told not to. The library still reports the
+version 2.1.0, the version of its code base.
+
 ### Added
 - The test `TestPathLength` (label `opengl`): the length of the path of each ray through boxes of large triangles, turned, behind the source, across its plane or with a face in it, across the detector, and behind it, against the exact length, with a point source, a source of several points, a parallel beam, and a turned detector; and what the image is with the source inside a box, which is not supported.
 
 ### Changed
 - **The save functions of SimpleGVXR write compressed MetaImage files unless they are told not to.** Their argument `useCompression` has always been `true` by default, and it had no effect (see Fixed, `Image::save()`): `saveLastXRayImage("image.mhd")` now writes `image.mhd` and `image.raw.gz`, where it wrote `image.raw`, and the data of a `.mha` file are compressed. `false` as the second argument gives the files of before. TIFF files do not change, nor the projections that a CT acquisition saves, which are TIFF files.
 - `Image::loadRAW()` has a last argument, `aCompressionFlag` (`false` by default), to load compressed data (gzip or zlib).
-- The chronograms in `docs/diagrams/chronology/` date the release v0.1.0: the timeline has its row, and the Gantt chart of the release work its bar. The work after that release has its rows in the timeline, and a Gantt chart of its own, `gvxr_gantt_fixes`.
+- The chronograms in `docs/diagrams/chronology/` have the release v0.1.0 and the work after it, with a Gantt chart of its own, `gvxr_gantt_fixes`.
 - The seven class diagrams in `docs/diagrams/uml/` give each block the color of its kind of class, and have a legend of the colors and the arrows. Relations that did not match the code are corrected, and `utilities_and_exceptions` shows its classes with their members and relations. `docs/diagrams/README.md` describes the style.
 - `docs/diagrams/diagrams.py check` warns, with the reason, when git cannot say which files it ignores (git is missing, or the folder is not a repository); it passed without having looked. It asks git once for all the files.
 - `docs/limitations.md` says that the source cannot be inside the material of a mesh, and that it can be in the cavity of a closed hollow one. `docs/integration.md` says what a parallel beam counts: all that is in front of the detector, also behind the source.
@@ -296,5 +304,6 @@ are those of 2.1.0. The library still reports the version 2.1.0, the version of 
 ### Added
 - First release ever
 
-[Unreleased]: https://github.com/emartg/gvirtual-xray/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/emartg/gvirtual-xray/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/emartg/gvirtual-xray/releases/tag/v0.1.1
 [0.1.0]: https://github.com/emartg/gvirtual-xray/releases/tag/v0.1.0

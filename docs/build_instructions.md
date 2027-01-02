@@ -136,12 +136,11 @@ configuration with the tests downloads the archive `gvxr-test-data-1.zip` (7.9 M
 and extracts it in `build/test_data/`. On a machine without network access, download the archive elsewhere and give its path
 with `-DgVXR_TEST_DATA_ARCHIVE=<path>`. A configuration with `-DBUILD_TESTING=OFF` needs no test data.
 
-**The expected results** (2026-12-29, and 2026-12-03 for SimpleGVXR): on Windows with a GeForce GTX 1660 SUPER, the 9 `cpu`
-and the 17 `opengl` tests pass.
-With SimpleGVXR, the 18 tests passed in the first run; in five more runs of the 18, two were clean and three had
-`SGVXR_TestAcquisitionFile` failing. On Linux with Mesa's software renderer under Xvfb, the 9 `cpu` and 15 `opengl` tests
-pass (the two left out above), and 16 of the 18 SimpleGVXR tests: `SGVXR_TestBeerLambertLawMonoChromatic` and
-`SGVXR_TestIsoSurface` fail there. A few tests fail now and then, `TestShotNoise` and three SimpleGVXR tests among them: see
+**The expected results** (2027-01-02): on Windows with a GeForce GTX 1660 SUPER, the 9 `cpu` and the 17 `opengl` tests pass.
+Of the 18 SimpleGVXR tests, 17 passed in each of six runs of all of them, and `SGVXR_TestAcquisitionFile` passed in one of the
+six. On Linux with Mesa's software renderer under Xvfb, the 9 `cpu` and 15 `opengl` tests pass (without the two left out
+above), and 16 of the 18 SimpleGVXR tests: `SGVXR_TestBeerLambertLawMonoChromatic` and `SGVXR_TestIsoSurface` fail there.
+A few tests fail now and then, `TestShotNoise` and three SimpleGVXR tests among them: see
 [limitations.md](limitations.md#known-issues).
 
 ## Installation

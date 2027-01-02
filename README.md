@@ -9,9 +9,10 @@
 
 > **Notice.** This repository is a downstream copy of [gVirtualXRay](https://sourceforge.net/projects/gvirtualxray/) 2.1.0,
 > by Franck P. Vidal and the gVirtualXRay contributors. It is not the upstream project and is not endorsed by its authors.
-> It keeps the C++ library and its tests, with build fixes, a continuous integration, and a few changes for applications
-> that use the library on their own OpenGL context; the parts that it does not need were removed. It is distributed under the BSD 3-Clause
-> License of upstream gVirtualXRay ([LICENSE](LICENSE)). [NOTICE.md](NOTICE.md) states the base version and every difference.
+> It keeps the C++ library and its tests, with fixes of the build, of the computation of the X-ray image, and of the
+> MetaImage files, a continuous integration, and a few changes for applications that use the library on their own OpenGL
+> context; the parts that it does not need were removed. It is distributed under the BSD 3-Clause License of upstream
+> gVirtualXRay ([LICENSE](LICENSE)). [NOTICE.md](NOTICE.md) states the base version and every difference.
 
 ## What It Does
 
@@ -62,8 +63,9 @@ tests downloads them (7.9 MB) from the release [`test-data-1`](https://github.co
 
 The library builds and passes its tests on Windows (MinGW-w64 GCC) and on Linux x86_64 (GCC), in the continuous integration
 and on a desktop with a graphics card. Its physics are those of upstream gVirtualXRay 2.1.0, and so is its X-ray computation
-but for a correction of the length of the paths; the changes of this repository are listed in [NOTICE.md](NOTICE.md). MSVC, Clang, and macOS are not supported yet, and the
-installed CMake package files do not work: see [docs/limitations.md](docs/limitations.md).
+but for a correction of the length of the paths; the changes of this repository are listed in [NOTICE.md](NOTICE.md). MSVC,
+Clang, and macOS are not supported yet, and the installed CMake package files do not work: see
+[docs/limitations.md](docs/limitations.md).
 
 ## Building and Testing in Short
 

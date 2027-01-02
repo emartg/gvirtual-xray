@@ -62,8 +62,9 @@ its demos ([build_instructions.md](build_instructions.md#simplegvxr-and-its-demo
 `BHPI`, the beam hardening index rises between two thicknesses of aluminium where the test expects it to decrease (between 1.2
 and 1.3 mm, from 0.4135 to 0.4150, in a run of 2026-11-25). In `distances`, the object-to-detector distance is not within 0.1
 mm of the expected 1 mm. On a GeForce GTX 1660 SUPER, the test alone failed in 10 of 15 runs on 2026-12-01 (`BHPI` 7 times,
-`distances` once, both twice) and in 7 of 10 runs on 2026-12-03 (`BHPI` 5 times, `distances` twice). Under Mesa on Linux, it
-passed in most runs and failed at `distances` in one.
+`distances` once, both twice), in 7 of 10 runs on 2026-12-03 (`BHPI` 5 times, `distances` twice), in 5 of 10 runs on
+2027-01-01 (`BHPI` 3 times, `distances` twice), and in 5 of 10 runs on 2027-01-02 (`BHPI` 3 times, both twice). Under Mesa on
+Linux, it failed at `distances` in 3 of 11 runs on 2027-01-02.
 
 **Cause.** The physics of upstream gVirtualXRay 2.1.0, unchanged here; not investigated further. The result of a run is not
 the same from one run to the next.
@@ -76,7 +77,7 @@ continuous integration does not build SimpleGVXR.
 **Effect.** On Windows with a graphics card, `SGVXR_TestIsoSurface` stopped with a segmentation fault in 1 of 15 runs on
 2026-12-01 (in its case `TestIsoSurface2`, the one that uses an OpenGL compute shader) and once more in a run of all the
 tests, and `SGVXR_TestMassAttenuationCoefficients` once in a run of all the tests on 2026-12-02 (and in none of 15 runs
-alone). Both passed in the six runs of all the SimpleGVXR tests on 2026-12-03.
+alone). Both passed in the six runs of all the SimpleGVXR tests on 2026-12-03, and in the six on 2027-01-02.
 
 **Cause.** Not established; the code of upstream gVirtualXRay 2.1.0, unchanged here.
 
